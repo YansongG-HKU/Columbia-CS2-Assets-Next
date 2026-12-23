@@ -1,0 +1,2829 @@
+{
+  "scope": "Exact Next lineage trial, source body geometry unchanged, target 14 individual faces relaid with same original 2048 atlas integer16-pixel shifts; non-target UV exact readback and inspected mip filters on all five PBR maps. Physically source-ray visible 376 negative-Z texels corrected, isolated local negative-Z mip padding; no claimed GPU/game runtime.",
+  "source_fb_sha256": "082c41b80f290489c867695a0d28408d92a6e95c87b0c704960667c84b3da507",
+  "source_normal_sha256": "1cc0c64476753aa5fbab97f1283abb94d7b8cd94b49d054970a8132ca9817fc7",
+  "body_output_sha256": "a31c9d9a20a9541943cbc31ca75e0e5f631357a70c17b962e0adda3f2bfdefc9",
+  "body_triangles": 1888,
+  "target_chart_count": 14,
+  "stats": {
+    "actual_source_mid_normal": 138,
+    "same_face_positive_donor": 174,
+    "neutral_no_stable_donor": 64,
+    "original_visible_texels": 376,
+    "additional_negative_padding_texels": 1830
+  },
+  "atlas_total_changed_region_pixels": 469760,
+  "outside_new_chart_rectangles_all_five_maps_pixel_exact": true,
+  "non_target_UV_actual_reopened_exact": true,
+  "non_target_world_coordinate_max_delta_m": 5.7220458984375e-06,
+  "world_uv_export_error": 5.7220458984375e-06,
+  "normal_export_error_deg": 0.008077758582546484,
+  "new_chart_placement_proof": [
+    {
+      "face": 195,
+      "source_rect": [
+        96,
+        400,
+        288,
+        672
+      ],
+      "dest_rect": [
+        1568,
+        256,
+        1760,
+        528
+      ],
+      "integer_pixel_shift": [
+        1472,
+        -144
+      ],
+      "original_visible_texels": 6,
+      "additional_mip_padding_negative_texels": 0,
+      "uv_target_translated": [
+        [
+          0.7861836329102516,
+          0.8519711494445801
+        ],
+        [
+          0.7861836403608322,
+          0.7598432898521423
+        ],
+        [
+          0.8416823446750641,
+          0.7598432898521423
+        ]
+      ],
+      "actual_target_pixels": [
+        [
+          468,
+          1671
+        ],
+        [
+          468,
+          1672
+        ],
+        [
+          469,
+          1671
+        ],
+        [
+          469,
+          1672
+        ],
+        [
+          470,
+          1671
+        ],
+        [
+          470,
+          1672
+        ]
+      ]
+    },
+    {
+      "face": 197,
+      "source_rect": [
+        0,
+        400,
+        176,
+        672
+      ],
+      "dest_rect": [
+        1760,
+        304,
+        1936,
+        576
+      ],
+      "integer_pixel_shift": [
+        1760,
+        -96
+      ],
+      "original_visible_texels": 6,
+      "additional_mip_padding_negative_texels": 0,
+      "uv_target_translated": [
+        [
+          0.8685616441071033,
+          0.8285336494445801
+        ],
+        [
+          0.8685616478323936,
+          0.7364057898521423
+        ],
+        [
+          0.9240603521466255,
+          0.7364057898521423
+        ]
+      ],
+      "actual_target_pixels": [
+        [
+          516,
+          1839
+        ],
+        [
+          516,
+          1840
+        ],
+        [
+          517,
+          1839
+        ],
+        [
+          517,
+          1840
+        ],
+        [
+          518,
+          1839
+        ],
+        [
+          518,
+          1840
+        ]
+      ]
+    },
+    {
+      "face": 35,
+      "source_rect": [
+        320,
+        256,
+        528,
+        480
+      ],
+      "dest_rect": [
+        1136,
+        400,
+        1344,
+        624
+      ],
+      "integer_pixel_shift": [
+        816,
+        144
+      ],
+      "original_visible_texels": 52,
+      "additional_mip_padding_negative_texels": 1,
+      "uv_target_translated": [
+        [
+          0.5705254226922989,
+          0.7140944600105286
+        ],
+        [
+          0.6363838911056519,
+          0.7855027914047241
+        ],
+        [
+          0.5705254226922989,
+          0.7855027914047241
+        ]
+      ],
+      "actual_target_pixels": [
+        [
+          468,
+          1189
+        ],
+        [
+          468,
+          1190
+        ],
+        [
+          469,
+          1188
+        ],
+        [
+          469,
+          1189
+        ],
+        [
+          469,
+          1190
+        ],
+        [
+          470,
+          1189
+        ],
+        [
+          470,
+          1190
+        ],
+        [
+          471,
+          1189
+        ],
+        [
+          471,
+          1190
+        ],
+        [
+          472,
+          1189
+        ],
+        [
+          472,
+          1190
+        ],
+        [
+          473,
+          1189
+        ],
+        [
+          473,
+          1190
+        ],
+        [
+          474,
+          1189
+        ],
+        [
+          474,
+          1190
+        ],
+        [
+          475,
+          1189
+        ],
+        [
+          475,
+          1190
+        ],
+        [
+          476,
+          1189
+        ],
+        [
+          476,
+          1190
+        ],
+        [
+          477,
+          1189
+        ],
+        [
+          477,
+          1190
+        ],
+        [
+          478,
+          1189
+        ],
+        [
+          478,
+          1190
+        ],
+        [
+          479,
+          1189
+        ],
+        [
+          479,
+          1190
+        ],
+        [
+          480,
+          1189
+        ],
+        [
+          480,
+          1190
+        ],
+        [
+          481,
+          1189
+        ],
+        [
+          481,
+          1190
+        ],
+        [
+          482,
+          1189
+        ],
+        [
+          482,
+          1190
+        ],
+        [
+          483,
+          1189
+        ],
+        [
+          483,
+          1190
+        ],
+        [
+          484,
+          1189
+        ],
+        [
+          484,
+          1190
+        ],
+        [
+          485,
+          1189
+        ],
+        [
+          485,
+          1190
+        ],
+        [
+          486,
+          1189
+        ],
+        [
+          486,
+          1190
+        ],
+        [
+          487,
+          1189
+        ],
+        [
+          487,
+          1190
+        ],
+        [
+          488,
+          1189
+        ],
+        [
+          488,
+          1190
+        ],
+        [
+          489,
+          1190
+        ],
+        [
+          490,
+          1189
+        ],
+        [
+          490,
+          1190
+        ],
+        [
+          504,
+          1190
+        ],
+        [
+          505,
+          1190
+        ],
+        [
+          506,
+          1190
+        ],
+        [
+          507,
+          1190
+        ],
+        [
+          508,
+          1190
+        ],
+        [
+          509,
+          1190
+        ]
+      ]
+    },
+    {
+      "face": 37,
+      "source_rect": [
+        128,
+        256,
+        336,
+        480
+      ],
+      "dest_rect": [
+        1504,
+        528,
+        1712,
+        752
+      ],
+      "integer_pixel_shift": [
+        1376,
+        272
+      ],
+      "original_visible_texels": 31,
+      "additional_mip_padding_negative_texels": 6,
+      "uv_target_translated": [
+        [
+          0.7522583305835724,
+          0.6515944004058838
+        ],
+        [
+          0.8181167989969254,
+          0.7230027914047241
+        ],
+        [
+          0.7522583305835724,
+          0.7230027914047241
+        ]
+      ],
+      "actual_target_pixels": [
+        [
+          596,
+          1561
+        ],
+        [
+          596,
+          1562
+        ],
+        [
+          597,
+          1561
+        ],
+        [
+          597,
+          1562
+        ],
+        [
+          598,
+          1562
+        ],
+        [
+          599,
+          1562
+        ],
+        [
+          600,
+          1562
+        ],
+        [
+          601,
+          1562
+        ],
+        [
+          602,
+          1562
+        ],
+        [
+          603,
+          1562
+        ],
+        [
+          604,
+          1562
+        ],
+        [
+          605,
+          1562
+        ],
+        [
+          606,
+          1562
+        ],
+        [
+          607,
+          1562
+        ],
+        [
+          608,
+          1562
+        ],
+        [
+          609,
+          1562
+        ],
+        [
+          610,
+          1562
+        ],
+        [
+          611,
+          1562
+        ],
+        [
+          612,
+          1562
+        ],
+        [
+          613,
+          1562
+        ],
+        [
+          614,
+          1562
+        ],
+        [
+          615,
+          1562
+        ],
+        [
+          616,
+          1562
+        ],
+        [
+          617,
+          1562
+        ],
+        [
+          618,
+          1562
+        ],
+        [
+          632,
+          1562
+        ],
+        [
+          633,
+          1562
+        ],
+        [
+          634,
+          1562
+        ],
+        [
+          635,
+          1562
+        ],
+        [
+          636,
+          1562
+        ],
+        [
+          637,
+          1562
+        ]
+      ]
+    },
+    {
+      "face": 210,
+      "source_rect": [
+        1216,
+        0,
+        1424,
+        224
+      ],
+      "dest_rect": [
+        1712,
+        576,
+        1920,
+        800
+      ],
+      "integer_pixel_shift": [
+        496,
+        576
+      ],
+      "original_visible_texels": 3,
+      "additional_mip_padding_negative_texels": 0,
+      "uv_target_translated": [
+        [
+          0.8517754077911377,
+          0.6281569600105286
+        ],
+        [
+          0.9176338911056519,
+          0.6281569600105286
+        ],
+        [
+          0.9176338911056519,
+          0.6995652914047241
+        ]
+      ],
+      "actual_target_pixels": [
+        [
+          653,
+          1857
+        ],
+        [
+          654,
+          1857
+        ],
+        [
+          655,
+          1857
+        ]
+      ]
+    },
+    {
+      "face": 212,
+      "source_rect": [
+        1408,
+        0,
+        1616,
+        224
+      ],
+      "dest_rect": [
+        1040,
+        624,
+        1248,
+        848
+      ],
+      "integer_pixel_shift": [
+        -368,
+        624
+      ],
+      "original_visible_texels": 6,
+      "additional_mip_padding_negative_texels": 1,
+      "uv_target_translated": [
+        [
+          0.52569580078125,
+          0.6047194004058838
+        ],
+        [
+          0.5915542840957642,
+          0.6047194004058838
+        ],
+        [
+          0.5915542840957642,
+          0.6761277914047241
+        ]
+      ],
+      "actual_target_pixels": [
+        [
+          728,
+          1189
+        ],
+        [
+          729,
+          1189
+        ],
+        [
+          730,
+          1189
+        ],
+        [
+          731,
+          1189
+        ],
+        [
+          732,
+          1189
+        ],
+        [
+          733,
+          1189
+        ]
+      ]
+    },
+    {
+      "face": 9,
+      "source_rect": [
+        1744,
+        128,
+        1936,
+        336
+      ],
+      "dest_rect": [
+        1216,
+        0,
+        1408,
+        208
+      ],
+      "integer_pixel_shift": [
+        -528,
+        -128
+      ],
+      "original_visible_texels": 121,
+      "additional_mip_padding_negative_texels": 786,
+      "uv_target_translated": [
+        [
+          0.6107491254806519,
+          0.9798921942710876
+        ],
+        [
+          0.6662478446960449,
+          0.9210636019706726
+        ],
+        [
+          0.6662478446960449,
+          0.9798921942710876
+        ]
+      ],
+      "actual_target_pixels": [
+        [
+          54,
+          1357
+        ],
+        [
+          54,
+          1358
+        ],
+        [
+          54,
+          1359
+        ],
+        [
+          54,
+          1360
+        ],
+        [
+          54,
+          1361
+        ],
+        [
+          55,
+          1357
+        ],
+        [
+          55,
+          1358
+        ],
+        [
+          55,
+          1359
+        ],
+        [
+          55,
+          1360
+        ],
+        [
+          55,
+          1361
+        ],
+        [
+          56,
+          1357
+        ],
+        [
+          56,
+          1358
+        ],
+        [
+          56,
+          1359
+        ],
+        [
+          63,
+          1300
+        ],
+        [
+          63,
+          1301
+        ],
+        [
+          64,
+          1357
+        ],
+        [
+          64,
+          1358
+        ],
+        [
+          64,
+          1359
+        ],
+        [
+          65,
+          1357
+        ],
+        [
+          65,
+          1358
+        ],
+        [
+          65,
+          1359
+        ],
+        [
+          65,
+          1360
+        ],
+        [
+          65,
+          1361
+        ],
+        [
+          66,
+          1357
+        ],
+        [
+          66,
+          1358
+        ],
+        [
+          66,
+          1359
+        ],
+        [
+          66,
+          1360
+        ],
+        [
+          66,
+          1361
+        ],
+        [
+          67,
+          1357
+        ],
+        [
+          67,
+          1358
+        ],
+        [
+          67,
+          1359
+        ],
+        [
+          67,
+          1360
+        ],
+        [
+          67,
+          1361
+        ],
+        [
+          68,
+          1357
+        ],
+        [
+          68,
+          1358
+        ],
+        [
+          68,
+          1359
+        ],
+        [
+          68,
+          1360
+        ],
+        [
+          68,
+          1361
+        ],
+        [
+          69,
+          1294
+        ],
+        [
+          69,
+          1357
+        ],
+        [
+          69,
+          1358
+        ],
+        [
+          69,
+          1359
+        ],
+        [
+          69,
+          1360
+        ],
+        [
+          69,
+          1361
+        ],
+        [
+          70,
+          1357
+        ],
+        [
+          70,
+          1358
+        ],
+        [
+          70,
+          1359
+        ],
+        [
+          70,
+          1360
+        ],
+        [
+          70,
+          1361
+        ],
+        [
+          71,
+          1357
+        ],
+        [
+          71,
+          1358
+        ],
+        [
+          71,
+          1359
+        ],
+        [
+          71,
+          1360
+        ],
+        [
+          71,
+          1361
+        ],
+        [
+          72,
+          1357
+        ],
+        [
+          72,
+          1358
+        ],
+        [
+          72,
+          1359
+        ],
+        [
+          72,
+          1360
+        ],
+        [
+          72,
+          1361
+        ],
+        [
+          73,
+          1357
+        ],
+        [
+          73,
+          1358
+        ],
+        [
+          73,
+          1359
+        ],
+        [
+          73,
+          1360
+        ],
+        [
+          73,
+          1361
+        ],
+        [
+          74,
+          1357
+        ],
+        [
+          74,
+          1358
+        ],
+        [
+          74,
+          1359
+        ],
+        [
+          74,
+          1360
+        ],
+        [
+          74,
+          1361
+        ],
+        [
+          75,
+          1357
+        ],
+        [
+          75,
+          1358
+        ],
+        [
+          75,
+          1359
+        ],
+        [
+          75,
+          1360
+        ],
+        [
+          75,
+          1361
+        ],
+        [
+          76,
+          1357
+        ],
+        [
+          76,
+          1358
+        ],
+        [
+          76,
+          1359
+        ],
+        [
+          76,
+          1360
+        ],
+        [
+          76,
+          1361
+        ],
+        [
+          77,
+          1357
+        ],
+        [
+          77,
+          1358
+        ],
+        [
+          77,
+          1359
+        ],
+        [
+          77,
+          1360
+        ],
+        [
+          77,
+          1361
+        ],
+        [
+          78,
+          1357
+        ],
+        [
+          78,
+          1358
+        ],
+        [
+          78,
+          1359
+        ],
+        [
+          78,
+          1360
+        ],
+        [
+          78,
+          1361
+        ],
+        [
+          79,
+          1357
+        ],
+        [
+          79,
+          1358
+        ],
+        [
+          79,
+          1359
+        ],
+        [
+          79,
+          1360
+        ],
+        [
+          79,
+          1361
+        ],
+        [
+          80,
+          1357
+        ],
+        [
+          80,
+          1358
+        ],
+        [
+          80,
+          1359
+        ],
+        [
+          80,
+          1360
+        ],
+        [
+          80,
+          1361
+        ],
+        [
+          81,
+          1356
+        ],
+        [
+          81,
+          1357
+        ],
+        [
+          81,
+          1358
+        ],
+        [
+          81,
+          1359
+        ],
+        [
+          81,
+          1360
+        ],
+        [
+          81,
+          1361
+        ],
+        [
+          82,
+          1357
+        ],
+        [
+          82,
+          1358
+        ],
+        [
+          82,
+          1359
+        ],
+        [
+          82,
+          1360
+        ],
+        [
+          82,
+          1361
+        ],
+        [
+          83,
+          1357
+        ],
+        [
+          83,
+          1358
+        ],
+        [
+          83,
+          1359
+        ],
+        [
+          83,
+          1360
+        ],
+        [
+          83,
+          1361
+        ],
+        [
+          84,
+          1357
+        ],
+        [
+          111,
+          1357
+        ],
+        [
+          111,
+          1358
+        ],
+        [
+          138,
+          1357
+        ],
+        [
+          138,
+          1358
+        ],
+        [
+          138,
+          1359
+        ]
+      ]
+    },
+    {
+      "face": 190,
+      "source_rect": [
+        0,
+        128,
+        176,
+        336
+      ],
+      "dest_rect": [
+        1408,
+        0,
+        1584,
+        208
+      ],
+      "integer_pixel_shift": [
+        1408,
+        -128
+      ],
+      "original_visible_texels": 8,
+      "additional_mip_padding_negative_texels": 12,
+      "uv_target_translated": [
+        [
+          0.696686651557684,
+          0.9798921942710876
+        ],
+        [
+          0.696686651557684,
+          0.9210636019706726
+        ],
+        [
+          0.7521853595972061,
+          0.9210636019706726
+        ]
+      ],
+      "actual_target_pixels": [
+        [
+          94,
+          1473
+        ],
+        [
+          110,
+          1476
+        ],
+        [
+          122,
+          1475
+        ],
+        [
+          126,
+          1470
+        ],
+        [
+          126,
+          1477
+        ],
+        [
+          129,
+          1475
+        ],
+        [
+          134,
+          1473
+        ],
+        [
+          147,
+          1475
+        ]
+      ]
+    },
+    {
+      "face": 8,
+      "source_rect": [
+        832,
+        656,
+        960,
+        848
+      ],
+      "dest_rect": [
+        192,
+        336,
+        320,
+        528
+      ],
+      "integer_pixel_shift": [
+        -640,
+        -320
+      ],
+      "original_visible_texels": 38,
+      "additional_mip_padding_negative_texels": 102,
+      "uv_target_translated": [
+        [
+          0.11638703942298889,
+          0.7603127956390381
+        ],
+        [
+          0.13858655095100403,
+          0.8158115148544312
+        ],
+        [
+          0.11638703942298889,
+          0.8158115148544312
+        ]
+      ],
+      "actual_target_pixels": [
+        [
+          396,
+          238
+        ],
+        [
+          397,
+          238
+        ],
+        [
+          398,
+          238
+        ],
+        [
+          404,
+          238
+        ],
+        [
+          405,
+          238
+        ],
+        [
+          406,
+          238
+        ],
+        [
+          407,
+          238
+        ],
+        [
+          413,
+          238
+        ],
+        [
+          414,
+          238
+        ],
+        [
+          415,
+          238
+        ],
+        [
+          416,
+          238
+        ],
+        [
+          422,
+          238
+        ],
+        [
+          423,
+          238
+        ],
+        [
+          424,
+          238
+        ],
+        [
+          429,
+          238
+        ],
+        [
+          430,
+          238
+        ],
+        [
+          431,
+          238
+        ],
+        [
+          432,
+          238
+        ],
+        [
+          438,
+          238
+        ],
+        [
+          439,
+          238
+        ],
+        [
+          440,
+          238
+        ],
+        [
+          446,
+          238
+        ],
+        [
+          447,
+          238
+        ],
+        [
+          448,
+          238
+        ],
+        [
+          449,
+          238
+        ],
+        [
+          455,
+          238
+        ],
+        [
+          456,
+          238
+        ],
+        [
+          457,
+          238
+        ],
+        [
+          463,
+          238
+        ],
+        [
+          464,
+          238
+        ],
+        [
+          465,
+          238
+        ],
+        [
+          471,
+          238
+        ],
+        [
+          472,
+          238
+        ],
+        [
+          473,
+          238
+        ],
+        [
+          474,
+          238
+        ],
+        [
+          480,
+          238
+        ],
+        [
+          481,
+          238
+        ],
+        [
+          482,
+          238
+        ]
+      ]
+    },
+    {
+      "face": 187,
+      "source_rect": [
+        816,
+        352,
+        944,
+        544
+      ],
+      "dest_rect": [
+        1920,
+        576,
+        2048,
+        768
+      ],
+      "integer_pixel_shift": [
+        1104,
+        224
+      ],
+      "original_visible_texels": 37,
+      "additional_mip_padding_negative_texels": 104,
+      "uv_target_translated": [
+        [
+          0.9605762958526611,
+          0.6421027183532715
+        ],
+        [
+          0.9827758073806763,
+          0.6421027183532715
+        ],
+        [
+          0.9827758073806763,
+          0.6976014375686646
+        ]
+      ],
+      "actual_target_pixels": [
+        [
+          638,
+          2012
+        ],
+        [
+          639,
+          2012
+        ],
+        [
+          640,
+          2012
+        ],
+        [
+          641,
+          2012
+        ],
+        [
+          647,
+          2012
+        ],
+        [
+          648,
+          2012
+        ],
+        [
+          649,
+          2012
+        ],
+        [
+          655,
+          2012
+        ],
+        [
+          656,
+          2012
+        ],
+        [
+          657,
+          2012
+        ],
+        [
+          663,
+          2012
+        ],
+        [
+          664,
+          2012
+        ],
+        [
+          665,
+          2012
+        ],
+        [
+          666,
+          2012
+        ],
+        [
+          672,
+          2012
+        ],
+        [
+          673,
+          2012
+        ],
+        [
+          674,
+          2012
+        ],
+        [
+          680,
+          2012
+        ],
+        [
+          681,
+          2012
+        ],
+        [
+          682,
+          2012
+        ],
+        [
+          683,
+          2012
+        ],
+        [
+          689,
+          2012
+        ],
+        [
+          690,
+          2012
+        ],
+        [
+          696,
+          2012
+        ],
+        [
+          697,
+          2012
+        ],
+        [
+          698,
+          2012
+        ],
+        [
+          699,
+          2012
+        ],
+        [
+          705,
+          2012
+        ],
+        [
+          706,
+          2012
+        ],
+        [
+          707,
+          2012
+        ],
+        [
+          708,
+          2012
+        ],
+        [
+          714,
+          2012
+        ],
+        [
+          715,
+          2012
+        ],
+        [
+          716,
+          2012
+        ],
+        [
+          722,
+          2012
+        ],
+        [
+          723,
+          2012
+        ],
+        [
+          724,
+          2012
+        ]
+      ]
+    },
+    {
+      "face": 205,
+      "source_rect": [
+        848,
+        224,
+        976,
+        400
+      ],
+      "dest_rect": [
+        1504,
+        752,
+        1632,
+        928
+      ],
+      "integer_pixel_shift": [
+        656,
+        528
+      ],
+      "original_visible_texels": 63,
+      "additional_mip_padding_negative_texels": 177,
+      "uv_target_translated": [
+        [
+          0.7532960474491119,
+          0.565971851348877
+        ],
+        [
+          0.7791954278945923,
+          0.565971851348877
+        ],
+        [
+          0.7791954278945923,
+          0.6140707731246948
+        ]
+      ],
+      "actual_target_pixels": [
+        [
+          810,
+          1595
+        ],
+        [
+          811,
+          1595
+        ],
+        [
+          813,
+          1595
+        ],
+        [
+          814,
+          1595
+        ],
+        [
+          815,
+          1595
+        ],
+        [
+          816,
+          1595
+        ],
+        [
+          817,
+          1595
+        ],
+        [
+          818,
+          1595
+        ],
+        [
+          819,
+          1595
+        ],
+        [
+          820,
+          1595
+        ],
+        [
+          822,
+          1595
+        ],
+        [
+          823,
+          1595
+        ],
+        [
+          824,
+          1595
+        ],
+        [
+          826,
+          1595
+        ],
+        [
+          827,
+          1595
+        ],
+        [
+          828,
+          1595
+        ],
+        [
+          829,
+          1595
+        ],
+        [
+          830,
+          1595
+        ],
+        [
+          831,
+          1595
+        ],
+        [
+          832,
+          1595
+        ],
+        [
+          833,
+          1595
+        ],
+        [
+          835,
+          1595
+        ],
+        [
+          836,
+          1595
+        ],
+        [
+          839,
+          1595
+        ],
+        [
+          840,
+          1595
+        ],
+        [
+          841,
+          1595
+        ],
+        [
+          842,
+          1595
+        ],
+        [
+          843,
+          1595
+        ],
+        [
+          844,
+          1595
+        ],
+        [
+          845,
+          1595
+        ],
+        [
+          847,
+          1595
+        ],
+        [
+          848,
+          1595
+        ],
+        [
+          849,
+          1595
+        ],
+        [
+          851,
+          1595
+        ],
+        [
+          852,
+          1595
+        ],
+        [
+          853,
+          1595
+        ],
+        [
+          854,
+          1595
+        ],
+        [
+          855,
+          1595
+        ],
+        [
+          856,
+          1595
+        ],
+        [
+          857,
+          1595
+        ],
+        [
+          858,
+          1595
+        ],
+        [
+          860,
+          1595
+        ],
+        [
+          861,
+          1595
+        ],
+        [
+          862,
+          1595
+        ],
+        [
+          864,
+          1595
+        ],
+        [
+          865,
+          1595
+        ],
+        [
+          868,
+          1595
+        ],
+        [
+          869,
+          1595
+        ],
+        [
+          870,
+          1595
+        ],
+        [
+          871,
+          1595
+        ],
+        [
+          872,
+          1595
+        ],
+        [
+          873,
+          1595
+        ],
+        [
+          874,
+          1595
+        ],
+        [
+          876,
+          1595
+        ],
+        [
+          877,
+          1595
+        ],
+        [
+          878,
+          1595
+        ],
+        [
+          880,
+          1595
+        ],
+        [
+          881,
+          1595
+        ],
+        [
+          882,
+          1595
+        ],
+        [
+          883,
+          1595
+        ],
+        [
+          884,
+          1595
+        ],
+        [
+          885,
+          1595
+        ],
+        [
+          886,
+          1595
+        ]
+      ]
+    },
+    {
+      "face": 49,
+      "source_rect": [
+        880,
+        384,
+        976,
+        544
+      ],
+      "dest_rect": [
+        1776,
+        144,
+        1872,
+        304
+      ],
+      "integer_pixel_shift": [
+        896,
+        -240
+      ],
+      "original_visible_texels": 1,
+      "additional_mip_padding_negative_texels": 42,
+      "uv_target_translated": [
+        [
+          0.88396155834198,
+          0.8686652183532715
+        ],
+        [
+          0.8911635875701904,
+          0.913064181804657
+        ],
+        [
+          0.88396155834198,
+          0.913064181804657
+        ]
+      ],
+      "actual_target_pixels": [
+        [
+          178,
+          1810
+        ]
+      ]
+    },
+    {
+      "face": 78,
+      "source_rect": [
+        896,
+        688,
+        1008,
+        784
+      ],
+      "dest_rect": [
+        1936,
+        304,
+        2048,
+        400
+      ],
+      "integer_pixel_shift": [
+        1040,
+        -384
+      ],
+      "original_visible_texels": 1,
+      "additional_mip_padding_negative_texels": 0,
+      "uv_target_translated": [
+        [
+          0.9616473019123077,
+          0.8321143984794617
+        ],
+        [
+          0.979776918888092,
+          0.8261757493019104
+        ],
+        [
+          0.979776918888092,
+          0.8321143984794617
+        ]
+      ],
+      "actual_target_pixels": [
+        [
+          346,
+          1999
+        ]
+      ]
+    },
+    {
+      "face": 305,
+      "source_rect": [
+        1888,
+        0,
+        2000,
+        80
+      ],
+      "dest_rect": [
+        704,
+        400,
+        816,
+        480
+      ],
+      "integer_pixel_shift": [
+        -1184,
+        400
+      ],
+      "original_visible_texels": 3,
+      "additional_mip_padding_negative_texels": 599,
+      "uv_target_translated": [
+        [
+          0.3765740394592285,
+          0.7847049236297607
+        ],
+        [
+          0.37105244398117065,
+          0.7883942723274231
+        ],
+        [
+          0.36453932523727417,
+          0.789689838886261
+        ]
+      ],
+      "actual_target_pixels": [
+        [
+          431,
+          750
+        ],
+        [
+          434,
+          761
+        ],
+        [
+          438,
+          767
+        ]
+      ]
+    }
+  ],
+  "non_target_sampled_mip_reopen_proof": [
+    {
+      "mip_box_level": 1,
+      "non_target_actual_face_samples": 103070,
+      "tested_all_five_maps": {
+        "BaseColor": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        },
+        "Normal": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        },
+        "MaskMap": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        },
+        "ControlMask": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        },
+        "Emissive": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        }
+      }
+    },
+    {
+      "mip_box_level": 2,
+      "non_target_actual_face_samples": 103070,
+      "tested_all_five_maps": {
+        "BaseColor": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        },
+        "Normal": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        },
+        "MaskMap": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        },
+        "ControlMask": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        },
+        "Emissive": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        }
+      }
+    },
+    {
+      "mip_box_level": 4,
+      "non_target_actual_face_samples": 103070,
+      "tested_all_five_maps": {
+        "BaseColor": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        },
+        "Normal": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        },
+        "MaskMap": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        },
+        "ControlMask": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        },
+        "Emissive": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        }
+      }
+    },
+    {
+      "mip_box_level": 8,
+      "non_target_actual_face_samples": 103070,
+      "tested_all_five_maps": {
+        "BaseColor": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        },
+        "Normal": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        },
+        "MaskMap": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        },
+        "ControlMask": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        },
+        "Emissive": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        }
+      }
+    },
+    {
+      "mip_box_level": 16,
+      "non_target_actual_face_samples": 103070,
+      "tested_all_five_maps": {
+        "BaseColor": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        },
+        "Normal": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        },
+        "MaskMap": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        },
+        "ControlMask": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        },
+        "Emissive": {
+          "changed_sample_count": 0,
+          "max_abs_delta": 0.0
+        }
+      }
+    }
+  ],
+  "visible_376_filtered_normal_positive_proof": [
+    {
+      "mip_box_level": 1,
+      "actual_visible_corrected_texel_samples": 376,
+      "negative_Z_filtered_samples": 0,
+      "min_encoded_blue": 254.0
+    },
+    {
+      "mip_box_level": 2,
+      "actual_visible_corrected_texel_samples": 376,
+      "negative_Z_filtered_samples": 0,
+      "min_encoded_blue": 198.875
+    },
+    {
+      "mip_box_level": 4,
+      "actual_visible_corrected_texel_samples": 376,
+      "negative_Z_filtered_samples": 0,
+      "min_encoded_blue": 206.625
+    },
+    {
+      "mip_box_level": 8,
+      "actual_visible_corrected_texel_samples": 376,
+      "negative_Z_filtered_samples": 0,
+      "min_encoded_blue": 231.30078125
+    },
+    {
+      "mip_box_level": 16,
+      "actual_visible_corrected_texel_samples": 376,
+      "negative_Z_filtered_samples": 0,
+      "min_encoded_blue": 238.6396484375
+    }
+  ],
+  "source_texture_sha256": {
+    "BaseColor": "b333929777c012d56eb28ae3cef2957a536929311b0b906a1822ecbc33c853a7",
+    "Normal": "1cc0c64476753aa5fbab97f1283abb94d7b8cd94b49d054970a8132ca9817fc7",
+    "MaskMap": "5d644cf825f8e9283344b799665c8d1edcd0d57afde42228573f4a2502dafe1e",
+    "ControlMask": "6cc2a09f8adc7fded2fef516befbc5198529f9ffbda5e015a3349d314fbbb4b2",
+    "Emissive": "5a3e3901f2de3b78abd26331b04d764aad6aa34fb41a624187a23673427eacc1"
+  },
+  "output_texture_sha256": {
+    "BaseColor": "0e1a667c954593f5a94f552fe5d5d6dc4d47b5336ce55c3c7b243cf4e0c7ec93",
+    "Normal": "5adf0a21d14548ea83d6ffabe58846de168de7f23c9f7b362d316205dae48360",
+    "MaskMap": "5d644cf825f8e9283344b799665c8d1edcd0d57afde42228573f4a2502dafe1e",
+    "ControlMask": "87607bb1af48ad6d8862d6ef6e100eb95f7162eec8649277d7fa90947d793599",
+    "Emissive": "5a3e3901f2de3b78abd26331b04d764aad6aa34fb41a624187a23673427eacc1"
+  },
+  "target_other_map_actual_reopened_filter_proof": [
+    {
+      "level": 1,
+      "actual_target_face_samples": 770,
+      "four_other_target_map_checks": {
+        "BaseColor": {
+          "max_abs_delta": 0.0038777026917813373,
+          "sample_changes_above_0_01_byte": 0
+        },
+        "MaskMap": {
+          "max_abs_delta": 2.842170943040401e-14,
+          "sample_changes_above_0_01_byte": 0
+        },
+        "ControlMask": {
+          "max_abs_delta": 5.684341886080802e-14,
+          "sample_changes_above_0_01_byte": 0
+        },
+        "Emissive": {
+          "max_abs_delta": 5.684341886080802e-14,
+          "sample_changes_above_0_01_byte": 0
+        }
+      }
+    },
+    {
+      "level": 2,
+      "actual_target_face_samples": 770,
+      "four_other_target_map_checks": {
+        "BaseColor": {
+          "max_abs_delta": 0.002377408390685787,
+          "sample_changes_above_0_01_byte": 0
+        },
+        "MaskMap": {
+          "max_abs_delta": 2.842170943040401e-14,
+          "sample_changes_above_0_01_byte": 0
+        },
+        "ControlMask": {
+          "max_abs_delta": 8.526512829121202e-14,
+          "sample_changes_above_0_01_byte": 0
+        },
+        "Emissive": {
+          "max_abs_delta": 8.526512829121202e-14,
+          "sample_changes_above_0_01_byte": 0
+        }
+      }
+    },
+    {
+      "level": 4,
+      "actual_target_face_samples": 770,
+      "four_other_target_map_checks": {
+        "BaseColor": {
+          "max_abs_delta": 0.0007495321317492198,
+          "sample_changes_above_0_01_byte": 0
+        },
+        "MaskMap": {
+          "max_abs_delta": 2.842170943040401e-14,
+          "sample_changes_above_0_01_byte": 0
+        },
+        "ControlMask": {
+          "max_abs_delta": 5.684341886080802e-14,
+          "sample_changes_above_0_01_byte": 0
+        },
+        "Emissive": {
+          "max_abs_delta": 5.684341886080802e-14,
+          "sample_changes_above_0_01_byte": 0
+        }
+      }
+    },
+    {
+      "level": 8,
+      "actual_target_face_samples": 770,
+      "four_other_target_map_checks": {
+        "BaseColor": {
+          "max_abs_delta": 0.00037771745552106495,
+          "sample_changes_above_0_01_byte": 0
+        },
+        "MaskMap": {
+          "max_abs_delta": 2.842170943040401e-14,
+          "sample_changes_above_0_01_byte": 0
+        },
+        "ControlMask": {
+          "max_abs_delta": 5.684341886080802e-14,
+          "sample_changes_above_0_01_byte": 0
+        },
+        "Emissive": {
+          "max_abs_delta": 5.684341886080802e-14,
+          "sample_changes_above_0_01_byte": 0
+        }
+      }
+    },
+    {
+      "level": 16,
+      "actual_target_face_samples": 770,
+      "four_other_target_map_checks": {
+        "BaseColor": {
+          "max_abs_delta": 0.00017264950839290805,
+          "sample_changes_above_0_01_byte": 0
+        },
+        "MaskMap": {
+          "max_abs_delta": 1.4210854715202004e-14,
+          "sample_changes_above_0_01_byte": 0
+        },
+        "ControlMask": {
+          "max_abs_delta": 5.8407617871125694e-06,
+          "sample_changes_above_0_01_byte": 0
+        },
+        "Emissive": {
+          "max_abs_delta": 1.1368683772161603e-13,
+          "sample_changes_above_0_01_byte": 0
+        }
+      }
+    }
+  ],
+  "actual_reimport_local_atlas_bindings": [
+    {
+      "name": "NA_StPaulsChapelTrial_4x6_LOD2_BaseColor.png",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "sha256": "0e1a667c954593f5a94f552fe5d5d6dc4d47b5336ce55c3c7b243cf4e0c7ec93"
+    },
+    {
+      "name": "NA_StPaulsChapelTrial_4x6_LOD2_Emissive.png",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "sha256": "5a3e3901f2de3b78abd26331b04d764aad6aa34fb41a624187a23673427eacc1"
+    },
+    {
+      "name": "NA_StPaulsChapelTrial_4x6_LOD2_Normal.png",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "sha256": "5adf0a21d14548ea83d6ffabe58846de168de7f23c9f7b362d316205dae48360"
+    }
+  ],
+  "source_exact_archive_SHA256": "2fed374d86e9406e13bec393571796c4f8a5865a9f5a67a7cb48a88c32490af3",
+  "source_exact_native_nearmid_lineage": [
+    {
+      "tier": "main",
+      "source_exact_archive_member_sha256": "18156efaa5d74d8621f018ec9e83c3279828f2e3f30c4926f1551a797fae1d16",
+      "candidate_sha256": "accd4341e3b96ce7483d618957e46feca06391d951e1be6ea8a551cfe43f3fe4",
+      "actual_world_error_m": 3.814697265625e-06,
+      "actual_uv_error": 0.0,
+      "triangles": 423
+    },
+    {
+      "tier": "_LOD1",
+      "source_exact_archive_member_sha256": "322bccde17cbd5ab0a7607d326f0da25de3ecf912e1bb18e99e1600f1675f8b2",
+      "candidate_sha256": "04942baff6cb0b507544a9fcda1f7179ad17a7ce0530010a0a26e90019801de3",
+      "actual_world_error_m": 3.814697265625e-06,
+      "actual_uv_error": 0.0,
+      "triangles": 423
+    }
+  ],
+  "source_native_all_tier_UV_geometry": {
+    "main": {
+      "triangles": 423,
+      "material_count": 0,
+      "positive_UV": 423,
+      "cross_room": 0,
+      "overlap_pairs": 0,
+      "max_overlap": 0,
+      "examples": [],
+      "geometry_degenerate": 0
+    },
+    "_LOD1": {
+      "triangles": 423,
+      "material_count": 0,
+      "positive_UV": 423,
+      "cross_room": 0,
+      "overlap_pairs": 0,
+      "max_overlap": 0,
+      "examples": [],
+      "geometry_degenerate": 0,
+      "same_near_position_UV": true
+    },
+    "_LOD2": {
+      "triangles": 682,
+      "material_count": 0,
+      "positive_UV": 682,
+      "cross_room": 0,
+      "overlap_pairs": 0,
+      "max_overlap": 0,
+      "examples": [],
+      "geometry_degenerate": 0
+    }
+  },
+  "source_native_actual_window_group_projection": {
+    "old_far_triangles": 234,
+    "new_far_triangles": 682,
+    "source_groups": 20,
+    "projected_full_groups": 19,
+    "projected_partial_groups": 0,
+    "source_hidden_groups": 1,
+    "backing_proof": {
+      "probes": 4774,
+      "unsupported_points": 0,
+      "unsupported_triangles": 0,
+      "near_foreground_hits": 0,
+      "backing_behind_foreground": 0,
+      "depth": [
+        0.017650006666779516,
+        0.018002461969852446
+      ]
+    },
+    "body_geometry_unchanged": true,
+    "readback_error": 4.269793242528408e-06,
+    "scope": "exact native source UV mapping onto existing curved LOD2 facade, no approximation by floating rectangles; hidden source group not forced."
+  },
+  "actual_portable_components": {
+    "NA_StPaulsChapelTrial_4x6.fbx": {
+      "source_sha256": "d935f47d5a59e4318cf323b1b2ddb8cffdebe30b93241f5a32ff56318cf3c966",
+      "portable_SHA256": "d935f47d5a59e4318cf323b1b2ddb8cffdebe30b93241f5a32ff56318cf3c966",
+      "triangles": 22653,
+      "material_slots": 1,
+      "geometry_UV_normals_actual_array_exact": true,
+      "metadata_relative_paths_changed": [],
+      "local_atlas_bindings": [
+        {
+          "name": "NA_StPaulsChapelTrial_4x6_BaseColor.png",
+          "sha256": "0fcc7544001f81095ef81de8a87e34b049af6fba7230e7137ae17986c583792b",
+          "size": [
+            4096,
+            4096
+          ],
+          "local_relative": true
+        },
+        {
+          "name": "NA_StPaulsChapelTrial_4x6_Emissive.png",
+          "sha256": "c27fcce366d2d95bbadf1fde58186e31aa0c4f8c8a925aa93d78c15aec9b4d0a",
+          "size": [
+            4096,
+            4096
+          ],
+          "local_relative": true
+        },
+        {
+          "name": "NA_StPaulsChapelTrial_4x6_Normal.png",
+          "sha256": "1bd169914091e312a898acf91185bad5a3898f1aed928358a9e5d3a11d079eab",
+          "size": [
+            4096,
+            4096
+          ],
+          "local_relative": true
+        }
+      ]
+    },
+    "NA_StPaulsChapelTrial_4x6_LOD1.fbx": {
+      "source_sha256": "704d74228ae49fb0e71d852d87b716374ddda64d2935b90e4dc0e04f3f21f018",
+      "portable_SHA256": "704d74228ae49fb0e71d852d87b716374ddda64d2935b90e4dc0e04f3f21f018",
+      "triangles": 15569,
+      "material_slots": 1,
+      "geometry_UV_normals_actual_array_exact": true,
+      "metadata_relative_paths_changed": [],
+      "local_atlas_bindings": [
+        {
+          "name": "NA_StPaulsChapelTrial_4x6_BaseColor.png",
+          "sha256": "0fcc7544001f81095ef81de8a87e34b049af6fba7230e7137ae17986c583792b",
+          "size": [
+            4096,
+            4096
+          ],
+          "local_relative": true
+        },
+        {
+          "name": "NA_StPaulsChapelTrial_4x6_Emissive.png",
+          "sha256": "c27fcce366d2d95bbadf1fde58186e31aa0c4f8c8a925aa93d78c15aec9b4d0a",
+          "size": [
+            4096,
+            4096
+          ],
+          "local_relative": true
+        },
+        {
+          "name": "NA_StPaulsChapelTrial_4x6_Normal.png",
+          "sha256": "1bd169914091e312a898acf91185bad5a3898f1aed928358a9e5d3a11d079eab",
+          "size": [
+            4096,
+            4096
+          ],
+          "local_relative": true
+        }
+      ]
+    },
+    "NA_StPaulsChapelTrial_4x6_LOD2.fbx": {
+      "source_sha256": "a31c9d9a20a9541943cbc31ca75e0e5f631357a70c17b962e0adda3f2bfdefc9",
+      "portable_SHA256": "ef230b4a1d77431bd351d10c9e847ba7da5b72fd49b063b1499f0eb978305013",
+      "triangles": 1888,
+      "material_slots": 1,
+      "geometry_UV_normals_actual_array_exact": true,
+      "metadata_relative_paths_changed": [
+        "NA_StPaulsChapelTrial_4x6_LOD2_BaseColor.png",
+        "NA_StPaulsChapelTrial_4x6_LOD2_Emissive.png",
+        "NA_StPaulsChapelTrial_4x6_LOD2_Normal.png",
+        "NA_StPaulsChapelTrial_4x6_LOD2_BaseColor.png",
+        "NA_StPaulsChapelTrial_4x6_LOD2_BaseColor.png",
+        "NA_StPaulsChapelTrial_4x6_LOD2_Emissive.png",
+        "NA_StPaulsChapelTrial_4x6_LOD2_Emissive.png",
+        "NA_StPaulsChapelTrial_4x6_LOD2_Normal.png",
+        "NA_StPaulsChapelTrial_4x6_LOD2_Normal.png"
+      ],
+      "local_atlas_bindings": [
+        {
+          "name": "NA_StPaulsChapelTrial_4x6_LOD2_BaseColor.png",
+          "sha256": "0e1a667c954593f5a94f552fe5d5d6dc4d47b5336ce55c3c7b243cf4e0c7ec93",
+          "size": [
+            2048,
+            2048
+          ],
+          "local_relative": true
+        },
+        {
+          "name": "NA_StPaulsChapelTrial_4x6_LOD2_Emissive.png",
+          "sha256": "5a3e3901f2de3b78abd26331b04d764aad6aa34fb41a624187a23673427eacc1",
+          "size": [
+            2048,
+            2048
+          ],
+          "local_relative": true
+        },
+        {
+          "name": "NA_StPaulsChapelTrial_4x6_LOD2_Normal.png",
+          "sha256": "5adf0a21d14548ea83d6ffabe58846de168de7f23c9f7b362d316205dae48360",
+          "size": [
+            2048,
+            2048
+          ],
+          "local_relative": true
+        }
+      ]
+    },
+    "NA_StPaulsChapelTrial_4x6_Win.fbx": {
+      "source_sha256": "accd4341e3b96ce7483d618957e46feca06391d951e1be6ea8a551cfe43f3fe4",
+      "portable_SHA256": "accd4341e3b96ce7483d618957e46feca06391d951e1be6ea8a551cfe43f3fe4",
+      "triangles": 423,
+      "material_slots": 0,
+      "geometry_UV_normals_actual_array_exact": true,
+      "metadata_relative_paths_changed": [],
+      "local_atlas_bindings": []
+    },
+    "NA_StPaulsChapelTrial_4x6_LOD1_Win.fbx": {
+      "source_sha256": "04942baff6cb0b507544a9fcda1f7179ad17a7ce0530010a0a26e90019801de3",
+      "portable_SHA256": "04942baff6cb0b507544a9fcda1f7179ad17a7ce0530010a0a26e90019801de3",
+      "triangles": 423,
+      "material_slots": 0,
+      "geometry_UV_normals_actual_array_exact": true,
+      "metadata_relative_paths_changed": [],
+      "local_atlas_bindings": []
+    },
+    "NA_StPaulsChapelTrial_4x6_LOD2_Win.fbx": {
+      "source_sha256": "1e20e16afb604b1cb5a49617cae7f41b8412a4b326416b967e7d11cd5e17f8c0",
+      "portable_SHA256": "1e20e16afb604b1cb5a49617cae7f41b8412a4b326416b967e7d11cd5e17f8c0",
+      "triangles": 682,
+      "material_slots": 0,
+      "geometry_UV_normals_actual_array_exact": true,
+      "metadata_relative_paths_changed": [],
+      "local_atlas_bindings": []
+    },
+    "NA_StPaulsChapelTrial_4x6_Gls.fbx": {
+      "source_sha256": "1e3f2b77c4085bcb05a870e7d445820ea1792465d8673e8b35c026b63477285e",
+      "portable_SHA256": "1e3f2b77c4085bcb05a870e7d445820ea1792465d8673e8b35c026b63477285e",
+      "triangles": 12,
+      "material_slots": 0,
+      "geometry_UV_normals_actual_array_exact": true,
+      "metadata_relative_paths_changed": [],
+      "local_atlas_bindings": []
+    },
+    "NA_StPaulsChapelTrial_4x6_LOD1_Gls.fbx": {
+      "source_sha256": "5d7c7727cc04e66d04296096dfc74e849ee1406eefacbdeed52e0c183501730f",
+      "portable_SHA256": "5d7c7727cc04e66d04296096dfc74e849ee1406eefacbdeed52e0c183501730f",
+      "triangles": 12,
+      "material_slots": 0,
+      "geometry_UV_normals_actual_array_exact": true,
+      "metadata_relative_paths_changed": [],
+      "local_atlas_bindings": []
+    }
+  },
+  "actual_portable_native_far_backing": {
+    "probes": 4774,
+    "unsupported_points": 0,
+    "unsupported_triangles": 0,
+    "near_foreground_hits": 0,
+    "backing_behind_foreground": 0,
+    "depth": [
+      0.01765237036347389,
+      0.01800312693417072
+    ]
+  },
+  "actual_native_window_ordinary_ControlMask_audit": [
+    {
+      "tier": "main",
+      "body_triangles": 22653,
+      "native_win_triangles": 423,
+      "actual_paired_backing_probes": 2961,
+      "miss": 0,
+      "ordinary_emissive_nonzero": 0,
+      "ordinary_emissive_max_RGB8": 0,
+      "actual_body_controlmask_probe_min_max": [
+        [
+          0,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          0,
+          255
+        ]
+      ],
+      "controlmask_nonzero_per_channel": [
+        345,
+        2422,
+        0,
+        2961
+      ],
+      "actual_depth_minmax": [
+        -0.09000015258789062,
+        0.049999237060546875
+      ],
+      "ordinary_atlas_entire_RGB_extrema": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          255,
+          237,
+          203
+        ]
+      ],
+      "controlmask_entire_RGBA_extrema": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "tier": "_LOD1",
+      "body_triangles": 15569,
+      "native_win_triangles": 423,
+      "actual_paired_backing_probes": 2961,
+      "miss": 0,
+      "ordinary_emissive_nonzero": 0,
+      "ordinary_emissive_max_RGB8": 0,
+      "actual_body_controlmask_probe_min_max": [
+        [
+          0,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          0,
+          255
+        ]
+      ],
+      "controlmask_nonzero_per_channel": [
+        320,
+        2476,
+        0,
+        2961
+      ],
+      "actual_depth_minmax": [
+        -0.09000015258789062,
+        0.049999237060546875
+      ],
+      "ordinary_atlas_entire_RGB_extrema": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          255,
+          237,
+          203
+        ]
+      ],
+      "controlmask_entire_RGBA_extrema": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "tier": "_LOD2",
+      "body_triangles": 1888,
+      "native_win_triangles": 682,
+      "actual_paired_backing_probes": 4774,
+      "miss": 0,
+      "ordinary_emissive_nonzero": 0,
+      "ordinary_emissive_max_RGB8": 0,
+      "actual_body_controlmask_probe_min_max": [
+        [
+          0,
+          0,
+          0,
+          255
+        ],
+        [
+          0,
+          0,
+          0,
+          255
+        ]
+      ],
+      "controlmask_nonzero_per_channel": [
+        0,
+        0,
+        0,
+        4774
+      ],
+      "actual_depth_minmax": [
+        0.017652365199370135,
+        0.01800323487184017
+      ],
+      "ordinary_atlas_entire_RGB_extrema": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          255,
+          237,
+          203
+        ]
+      ],
+      "controlmask_entire_RGBA_extrema": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          255,
+          0,
+          255,
+          255
+        ]
+      ]
+    }
+  ],
+  "official_color_mask_scope": {
+    "primary_source": "https://www.paradoxinteractive.com/games/cities-skylines-ii/news/adding-custom-assets",
+    "meaning": "body RGB channels select independent color variations; native _Win room UV controls windows; do not erase body color selection based on native windows"
+  },
+  "native_room_UV_material_free_all_3_tiers": true,
+  "controlmask_nonexclusive_pixels": {
+    "NA_StPaulsChapelTrial_4x6_LOD2_ControlMask.png": 0,
+    "NA_StPaulsChapelTrial_4x6_ControlMask.png": 0
+  },
+  "visual_actual_blender_render": {
+    "view_pixel_differences": {
+      "south-east": {
+        "resolution": [
+          640,
+          560
+        ],
+        "pixel_count_any_change": 734,
+        "max_RGB8_delta": 56,
+        "mean_abs_RGB8_delta": 0.012897135416666667,
+        "same_camera_source_and_corrected_atlas": true
+      },
+      "north-west": {
+        "resolution": [
+          640,
+          560
+        ],
+        "pixel_count_any_change": 279,
+        "max_RGB8_delta": 57,
+        "mean_abs_RGB8_delta": 0.0015318080357142856,
+        "same_camera_source_and_corrected_atlas": true
+      }
+    },
+    "comparison_sha256": "810834181e0fe80a44b265789fa4a8b14a2ed47297a480260f0c8e85ed440771",
+    "night_diagnostic_sha256": "b1345bef4ca3a25e59e2bc3d42773fb9937a3ef4506732429349a143edd1904e",
+    "scope": "Actual model/PBR render, diagnostic material-free source native window preview, ordinary uncovered decorative light retained, no runtime claim."
+  }
+}
