@@ -1,0 +1,28 @@
+[
+  {
+    "scope": "Columbia-CS2-Assets-Next",
+    "assets": 1,
+    "fbx": 8,
+    "png_before": 10,
+    "png_after": 10,
+    "source_MB": 24.009234,
+    "optimized_MB": 24.007188,
+    "saved_MB": 0.002046,
+    "saved_pct": 0.008521721267740201,
+    "delta_MB": 0.025642,
+    "delta_sha256": "5c5d8e1c3ea62e3db2dab0399d6190eacbc2aee1671e217cb05482179de56a79",
+    "candidate_zip_MB": 23.50292,
+    "candidate_sha256": "f1e42de22ccc7602c494738a1545c262a7392dfa1f61d03009da9390cd8cadb7",
+    "candidate": "Columbia-CS2-Assets-Next-direct-lossless-model-candidate.zip",
+    "delta": "Columbia-CS2-Assets-Next-verified-optimization-delta.zip",
+    "delta_rehydration_members_verified": 20,
+    "parts": [
+      {
+        "file": "Columbia-CS2-Assets-Next-verified-optimization-delta.zip",
+        "bytes": 25642,
+        "sha256": "5c5d8e1c3ea62e3db2dab0399d6190eacbc2aee1671e217cb05482179de56a79",
+        "git_blob_sha": "a36c1c61b698c5b91ab0cb578b1ae4047bfbc045"
+      }
+    ]
+  }
+]
