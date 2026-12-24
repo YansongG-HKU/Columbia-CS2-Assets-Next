@@ -1,0 +1,20 @@
+{
+  "source": "outputs/cs2-shared-texture-pilot/Columbia-CS2-Assets-Next-direct-verified-input.zip",
+  "candidate": "outputs/cs2-shared-texture-pilot/Columbia-CS2-Assets-Next-direct-lossless-model-candidate.zip",
+  "fbx_sha_exact": 8,
+  "texture_and_alias_equivalence_checks": 15,
+  "idat_only_pixel_checks": 9,
+  "cross_folder_refs_checked": 0,
+  "unique_png_decodes": 12,
+  "role_checks": {
+    "BaseColor": 3,
+    "ControlMask": 3,
+    "Emissive": 3,
+    "MaskMap": 3,
+    "Normal": 3
+  },
+  "case_collisions": 0,
+  "path_escapes": 0,
+  "original_alias_conflicts": [],
+  "scope": "isolated relocated filesystem model-only; actual game importer/runtime NOT tested"
+}
