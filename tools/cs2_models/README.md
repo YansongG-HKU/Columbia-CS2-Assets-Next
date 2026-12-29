@@ -197,6 +197,17 @@ python replay.py verify QUALITY/payload WORK/Ready/P
 
 复核页面提供 `editor-trials.csv`。表格沿用[三校试导入记录](https://github.com/YansongG-HKU/UChicago-Campus-CS2-Assets/blob/5434040ef384c4aa4258e3028c03aa3b13fd28c5/candidates/three-campus-portable/editor-20261227-dd886d1/tests.csv)的双向视距、平地与坡地日夜检查、碰撞、保存重载及证据列，增加项目、变体、预设与本次文件清单摘要。本批交付与旧表对应不同的导出，未继承试验结果。表中共 240 项。195 件单体、29 组装配、6 组接缝替换、5 个地面方案及 5 件灯具各有独立记录。灯具的 13 个光源按局部米制坐标核对。
 
+可选的 [trial_review.py](trial_review.py) 适合交接时复查填表结果。它从已知 SHA-256 的原 ZIP 读取空表，核对每个试验的模型目录、项目清单和上下文摘要。私有记录、存档和截图留在本地。用 Python 3.11 在本工具目录运行以下命令，替换文件名和摘要。`LOCAL_RECORD` 应是复核包外尚不存在的目录。
+
+```sh
+python trial_review.py CS2-Campus-Review-20261226.zip REVIEW_SHA256 --prepare LOCAL_RECORD
+python trial_review.py CS2-Campus-Review-20261226.zip REVIEW_SHA256 --audit LOCAL_RECORD/editor-trials.csv --evidence-root LOCAL_RECORD
+```
+
+只在副本填写。各行可以重排，前九列保留原值。沿用历史表的 `NOT_RUN`、`PASS`、`FAIL`、`BLOCKED`。八项中有失败则 `status` 写 `FAIL`，其次是 `BLOCKED`。不适用时在该项写 `N/A`、空格和原因，汇总时保留为待人工复核的 `BLOCKED`。其余未测完的写 `NOT_RUN`，八项均通过才写 `PASS`。一行中只要有通过项就要保留全部七个证据字段。时间用 UTC，例如 `2026-12-29T13:04:05Z`。
+
+可省略 `--evidence-root` 只检查表格。指定目录时，`evidence` 和 `import_log` 分别指向其中的观察记录和导入日志，用相对路径和正斜线。工具拒绝空文件、目录跳转和两项内容相同的情况。核对存档标识、日志语义、截图及实机表现仍由复核者负责。准备副本成功返回 0。核查时，格式或引用有误返回 1，尚有未通过项或未检查本地文件返回 2，全部填写通过且本地证据文件核对完成才返回 0。返回值不代表游戏认证或发布授权。
+
 单件、替换件、摆放数据与各自回读完成后，`import_precision.py` 生成 `precision.csv` 和 `normals.csv`。接着用与回读相同的隔离环境对五个项目分别执行 `point_review.py`，芝大还需先完成 `blender_check.py --joints`。此步从磁盘重新导入并比较分离法线与顶点平均结果。聚合时校验每件 FBX 摘要、版本、三角形数和最小点积，并输出 `point-averaging.csv`。见[角点法线](REPORT-DESIGN.md#角点法线)。
 
 使用 `delivery.py` 核验现成下载时保留 [normal_table.py](normal_table.py)、[corner-normals.json](corner-normals.json) 及同目录其余校验模块。哥大、宾大、芝大三仓的修订包附带角点表，Next 与连桥的独立包保持原始核验范围。五仓合包提供全部 1,136 份 FBX 的角点记录和平均法线风险。
