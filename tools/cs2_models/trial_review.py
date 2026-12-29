@@ -3,7 +3,7 @@
 import argparse
 from collections import Counter
 import csv
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import hashlib
 from io import StringIO
 from pathlib import Path
@@ -11,7 +11,7 @@ from zipfile import BadZipFile, ZipFile
 
 from delivery import checksum
 from editor_trials import HEAD, EVIDENCE, TESTS, UNTESTED
-from pack import check_paths, require, sha
+from pack import check_name, check_paths, require, sha
 from replay import create, digest
 from review_bundle import local
 
@@ -81,18 +81,41 @@ def prepare(raw, dest):
         require(target.read_bytes() == raw, "Template copy failed")
 
 
+# The nominal date of this export, not the time of an in-game test.
+BATCH_START = datetime(2026, 12, 26, tzinfo=timezone.utc)
+PLACEHOLDERS = {"", "-", "?", "tbd", "todo", "not_run", "n/a", "none", "unknown", "待填", "未测"}
+
+
 def outcome(cell):
-    if cell.startswith("N/A ") and cell[4:].strip():
-        return "BLOCKED"
+    for prefix in ("N/A ", "BLOCKED ", "FAIL "):
+        if cell.startswith(prefix):
+            require(
+                cell[len(prefix) :].strip().casefold() not in PLACEHOLDERS, "Supply an observation or reason"
+            )
+            return "FAIL" if prefix == "FAIL " else "BLOCKED"
     require(cell in OUTCOMES, "Expected PASS, FAIL, BLOCKED, NOT_RUN or N/A followed by a reason")
     return cell
+
+
+def screenshot(path):
+    """Recognize common signatures. This neither decodes an image nor interprets the scene."""
+    with path.open("rb") as stream:
+        head = stream.read(32)
+    return (
+        head.startswith(b"\x89PNG\r\n\x1a\n")
+        and head[12:16] == b"IHDR"
+        or head.startswith(b"\xff\xd8\xff")
+        or head.startswith(b"RIFF")
+        and head[8:12] == b"WEBP"
+    )
 
 
 def inspect(blank, filled, evidence_root=None):
     original, current = sheet(blank), sheet(filled)
     require(original.keys() == current.keys(), "Missing or extra Editor trials")
     counts, observations = Counter(), Counter()
-    files = {}
+    files, screenshots, manual = {}, {}, set()
+    now = datetime.now(timezone.utc)
     for key, base in original.items():
         row = current[key]
         require(all(row[f] == base[f] for f in IDENTITY), "Changed trial identity or instructions " + key)
@@ -101,32 +124,47 @@ def inspect(blank, filled, evidence_root=None):
         state = next((v for v in ("FAIL", "BLOCKED", UNTESTED) if v in cells), "PASS")
         require(row["status"] == state, "Inconsistent status " + key)
         if set(cells) == {UNTESTED}:
+            require(not any(row[f] for f in EVIDENCE), "Untested row carries test details " + key)
             counts[UNTESTED] += 1
             continue
         counts["PARTIAL" if state == UNTESTED else state] += 1
-        if "PASS" in cells:
-            require(all(row[f].strip() for f in EVIDENCE), "Missing test details " + key)
+        for f in EVIDENCE:
+            if "PASS" in cells or "FAIL" in cells or row[f]:
+                require(
+                    row[f].strip().casefold() not in PLACEHOLDERS,
+                    "Missing or placeholder " + f + " for " + key,
+                )
+        if any(row[f] == "BLOCKED" for f in TESTS):
+            require(row["evidence"], "State the blocking reason or attach an observation " + key)
         if row["utc"]:
             instant = datetime.fromisoformat(row["utc"])
             require(
-                instant.utcoffset() == timedelta(0) and "T" in row["utc"],
-                "Expected an ISO 8601 UTC timestamp " + key,
+                instant.utcoffset() == timedelta(0) and "T" in row["utc"] and BATCH_START <= instant <= now,
+                "Expected a UTC timestamp within this review period " + key,
             )
-        if evidence_root is not None:
-            refs = []
-            for f in ("evidence", "import_log"):
-                name = row[f]
-                if not name:
-                    continue
-                if name not in files:
-                    path = local(evidence_root, name)
-                    require(path.stat().st_size > 0, "Empty local evidence " + key)
-                    files[name] = checksum(path)
-                refs.append(files[name])
-            require(
-                len(refs) < 2 or refs[0] != refs[1], "The observation and import log must be distinct " + key
-            )
-    return counts, observations, files
+        refs = []
+        for f in ("evidence", "import_log"):
+            if not row[f]:
+                continue
+            name = check_name(row[f])
+            if evidence_root is None:
+                continue
+            path = local(evidence_root, name)
+            if name not in files:
+                require(path.stat().st_size > 0, "Empty local evidence " + key)
+                files[name] = checksum(path)
+            h = files[name]
+            refs.append(h)
+            if f == "evidence":
+                previous = screenshots.setdefault(h, key)
+                if previous != key:
+                    manual.update([previous, key])
+                if not screenshot(path):
+                    manual.add(key)
+            elif path.suffix.casefold() not in (".log", ".txt", ".json", ".jsonl", ".csv"):
+                manual.add(key)
+        require(len(refs) < 2 or refs[0] != refs[1], "The observation and import log must be distinct " + key)
+    return counts, observations, files, sorted(manual)
 
 
 def main():
@@ -152,12 +190,14 @@ def main():
             return
         if args.evidence_root:
             require(args.evidence_root.is_dir(), "Expected an evidence folder")
-        counts, cells, files = inspect(raw, args.audit.read_bytes(), args.evidence_root)
+        counts, cells, files, manual = inspect(raw, args.audit.read_bytes(), args.evidence_root)
         print("Reported rows", dict(counts), "checks", dict(cells), "local evidence files", len(files))
         print(
             "Only record consistency and optional local files were checked. No in-game result or release approval."
         )
-        if set(counts) != {"PASS"} or args.evidence_root is None:
+        if manual:
+            print("Review shared observations or unrecognized screenshot/log formats:", *manual)
+        if set(counts) != {"PASS"} or args.evidence_root is None or manual:
             cli.exit(2, "Pending review or local file checks.\n")
     except (BadZipFile, KeyError, ValueError, OSError, csv.Error) as e:
         cli.exit(1, f"Trial check failed: {e}\n")

@@ -4,14 +4,14 @@
 
 ## 对照范围
 
-取三个草稿固定提交中的增量，并按 [共享基础包](https://github.com/YansongG-HKU/UChicago-Campus-CS2-Assets/tree/5434040ef384c4aa4258e3028c03aa3b13fd28c5/candidates/three-campus-portable/patches) 还原。以表中的提交号为截止点。此前已检查 801 个目录版本。本次按 2026-12-29 18:45 UTC 获取的分支清单再核对 77 个增量，覆盖 8 个新增版本。
+取三个草稿固定提交中的增量，并按 [共享基础包](https://github.com/YansongG-HKU/UChicago-Campus-CS2-Assets/tree/5434040ef384c4aa4258e3028c03aa3b13fd28c5/candidates/three-campus-portable/patches) 还原。以表中的提交号为截止点。此前已检查 801 个目录版本。本次按 2026-12-29 19:24 UTC 获取的分支清单再核对 87 个增量，覆盖 9 个新增版本。
 
 | 明细 | 独立草稿提交 | 建筑 | 目录版本 | 文件组合 | 增量 | FBX | PNG | JSON |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| [Chicago](versions/Chicago.csv) | [b8f66d52dd30](https://github.com/YansongG-HKU/UChicago-Campus-CS2-Assets/tree/b8f66d52dd301c417c41f76f05e6e3e29bac9c88) | 88 | 482 | 395 | 1785 | 1337 | 791 | 88 |
+| [Chicago](versions/Chicago.csv) | [9dc98ecb259a](https://github.com/YansongG-HKU/UChicago-Campus-CS2-Assets/tree/9dc98ecb259ab99bedd6343eea9fede49e6ab8da) | 88 | 483 | 396 | 1795 | 1343 | 794 | 88 |
 | [Columbia](versions/Columbia.csv) | [f81afd2586bc](https://github.com/YansongG-HKU/Columbia-CS2-Assets/tree/f81afd2586bc3e09ab13909491bea7f7f8b005b1) | 19 | 154 | 152 | 927 | 456 | 590 | 20 |
 | [Penn](versions/Penn.csv) | [e2fb8b1c82a0](https://github.com/YansongG-HKU/Penn-CS2-Assets/tree/e2fb8b1c82a0d0b981a6f6c6dbe905dc5e17d157) | 46 | 173 | 164 | 941 | 612 | 937 | 46 |
-| 合计 | | 153 | 809 | 711 | 3,653 | 2,405 | 2,318 | 154 |
+| 合计 | | 153 | 810 | 712 | 3,663 | 2,411 | 2,321 | 154 |
 
 目录版本按建筑和试验目录计数，含共享基础包。文件组合对相同相对文件名和相同内容摘要的完整文件集去重。右侧三列按各仓内不同文件 SHA-256 计数。每一行的 `ready_name` 与实际交付目录用同一建筑名匹配。核对每个当前 FBX 的字节、档位和构件合计后，153 栋建筑的中景主体均小于近景的一半，远景主体均不超过 500 个三角面。
 
@@ -19,10 +19,10 @@
 
 | 仓库 | 两项均符合 | 只超中景 | 只超远景 | 两项都超 | 有面数提示的建筑 | 有几何提示的版本 |
 |---|---:|---:|---:|---:|---:|---:|
-| Chicago | 327 | 20 | 129 | 6 | 70 | 10 |
+| Chicago | 328 | 20 | 129 | 6 | 70 | 10 |
 | Columbia | 14 | 97 | 3 | 40 | 18 | 7 |
 | Penn | 0 | 155 | 0 | 18 | 46 | 5 |
-| 合计 | 341 | 272 | 132 | 64 | 134 | 22 |
+| 合计 | 342 | 272 | 132 | 64 | 134 | 22 |
 
 中景达到近景一半即触发 `mid`。远景超过 500 个三角面触发 `far`。窗片等子网格计入整件值，主体预算单独判断。468 个目录版本触发至少一项。几何提示指有关联 FBX 出现零面积 UV、零法线、朝向反转或重复面，可能与面数提示重合。仅比较文件不判断各历史试验的视觉表现。
 
@@ -40,10 +40,13 @@
 | [AveryHall](https://github.com/YansongG-HKU/Columbia-CS2-Assets/tree/f81afd2586bc3e09ab13909491bea7f7f8b005b1/candidates/20261229-avery-stair-rails-and-lights) | 26,237 / 14,781 / 498 | 26,293 / 13,145 / 500 |
 | [StPaulsChapel](https://github.com/YansongG-HKU/Columbia-CS2-Assets/tree/f81afd2586bc3e09ab13909491bea7f7f8b005b1/candidates/20261229-chapel-balusters-and-curbs) | 22,201 / 15,337 / 497 | 22,712 / 11,355 / 500 |
 | [FranklinField](https://github.com/YansongG-HKU/Penn-CS2-Assets/tree/e2fb8b1c82a0d0b981a6f6c6dbe905dc5e17d157/candidates/20261229-franklin-field-arches-and-bowl) | 17,652 / 10,632 / 500 | 17,652 / 8,814 / 500 |
+| [BillingsHospital 南侧台阶与院落](https://github.com/YansongG-HKU/UChicago-Campus-CS2-Assets/tree/9dc98ecb259ab99bedd6343eea9fede49e6ab8da/candidates/20261229-billings-courts-and-south-stair) | 196,025 / 60,635 / 498 | 196,448 / 42,208 / 500 |
 
 两列对应独立的导出记录，不能据此认定左侧的造型或贴图修改已移植到右侧。若要采用其中一版，先复核受影响的面，再重新测量设置、UV、窗面、轮廓和组合坐标。
 
-表中最后八行是本次新增的导出。BurtonJudsonCourts、MansuetoLibrary 和 QuadrangleClub 的主体满足两项面数条件。另五组中景达到或超过近景一半。八组当中没有与当前候选完全相同的三档主体。仅有预算合格或模型同名不足以替换整组。该批新增目录中没有 `Rosenwald_GeologistMotto` 的所缺原件。
+表中最后九行是本次新增的导出。BurtonJudsonCourts、MansuetoLibrary、QuadrangleClub 和 BillingsHospital 的主体满足两项面数条件。另五组中景达到或超过近景一半。九组当中没有与当前候选完全相同的三档主体。仅有预算合格或模型同名不足以替换整组。该批新增目录中没有 `Rosenwald_GeologistMotto` 的所缺原件。
+
+BillingsHospital 的十个增量还原为六份 FBX 和四张远景贴图。两版的三档窗片各 5,186 面。含窗中景从本次候选的 47,394 面增至试验版的 65,821 面，增加 18,427 面。含窗远景只相差两面。试验版的六份 FBX 采用不同的格式号，三个主体还带预览媒体。应先按各自的源工程分别检查南侧台阶、入口和院落遮挡，不能从一版的报告推断另一版已通过。
 
 ## 硬边与角点
 
@@ -55,7 +58,7 @@
 
 | 仓库 | 预览媒体 | 格式号 | 内部名 | 材质 | 读取警告 | 零面积 UV | 零法线 | 朝向反转 | 重复面 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Chicago | 778 | 1078 | 76 | 0 | 18 | 0 | 4 | 1 | 2 |
+| Chicago | 781 | 1084 | 76 | 0 | 18 | 0 | 4 | 1 | 2 |
 | Columbia | 265 | 456 | 237 | 220 | 3 | 14 | 0 | 3 | 0 |
 | Penn | 331 | 612 | 248 | 244 | 0 | 2 | 0 | 3 | 0 |
 
@@ -79,6 +82,6 @@
 
 | 仓库 | 复算 JSON | 明细 CSV |
 |---|---|---|
-| Chicago | `51b731e3e3fff981b799afa26d12165ac9fd91e5321c515c6b9741b7c29431d5` | `30a5b3c5e178fbaf2cc9dff15095e2f86db7aef5cbd7a8971addcaf41ca30644` |
+| Chicago | `222225ab7d2a0d78bbde7708b6d8d501f2a69c8f2fc7b9ef8403082fef5a71e6` | `cbf3c4e7af7e42e674bf1e296350784422da4b191e3f0dc08e2b050b36830978` |
 | Columbia | `001aad04f6041d8b47caa2d66c5e9aec1abcbe6fac58320ffb0d4ddd67f29f5f` | `20b8c1d95c371b64db346699a45e6db4db9781c9b3555daeafdf518099b5e59d` |
 | Penn | `1a14f863230b4a6e3aee4d6afbf0a43f749d54d7742e04ffe6cb2f8e315a04e3` | `6ac47cfa27ba67fce0dec65c23062537feb0e3b95eb4498e59bca08eeb2c1051` |

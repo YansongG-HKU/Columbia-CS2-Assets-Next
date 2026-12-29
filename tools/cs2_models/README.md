@@ -204,9 +204,9 @@ python trial_review.py CS2-Campus-Review-20261226.zip REVIEW_SHA256 --prepare LO
 python trial_review.py CS2-Campus-Review-20261226.zip REVIEW_SHA256 --audit LOCAL_RECORD/editor-trials.csv --evidence-root LOCAL_RECORD
 ```
 
-只在副本填写。各行可以重排，前九列保留原值。沿用历史表的 `NOT_RUN`、`PASS`、`FAIL`、`BLOCKED`。八项中有失败则 `status` 写 `FAIL`，其次是 `BLOCKED`。不适用时在该项写 `N/A`、空格和原因，汇总时保留为待人工复核的 `BLOCKED`。其余未测完的写 `NOT_RUN`，八项均通过才写 `PASS`。一行中只要有通过项就要保留全部七个证据字段。时间用 UTC，例如 `2026-12-29T13:04:05Z`。
+只在副本填写。各行可以重排，前九列保留原值。沿用历史表的 `NOT_RUN`、`PASS`、`FAIL`、`BLOCKED`。八项中有失败则 `status` 写 `FAIL`，其次是 `BLOCKED`。不适用时在该项写 `N/A`、空格和原因，汇总时保留为待人工复核的 `BLOCKED`。其余未测完的写 `NOT_RUN`，八项均通过才写 `PASS`。全部未测的行保留空白证据。遇阻时可填 `BLOCKED 具体原因`，或在 `evidence` 中指向阻断说明。失败可以写 `FAIL 档位和观察点` 并附实机记录。一行中只要有通过或失败项就要保留全部七个证据字段，不接受 `NOT_RUN` 等占位值。时间取本批日期 2026-12-26 起至检查时的 UTC，例如 `2026-12-29T13:04:05Z`。
 
-可省略 `--evidence-root` 只检查表格。指定目录时，`evidence` 和 `import_log` 分别指向其中的观察记录和导入日志，用相对路径和正斜线。工具拒绝空文件、目录跳转和两项内容相同的情况。核对存档标识、日志语义、截图及实机表现仍由复核者负责。准备副本成功返回 0。核查时，格式或引用有误返回 1，尚有未通过项或未检查本地文件返回 2，全部填写通过且本地证据文件核对完成才返回 0。返回值不代表游戏认证或发布授权。
+可省略 `--evidence-root` 只检查表格。指定目录时，`evidence` 和 `import_log` 分别指向其中的观察记录和导入日志，用相对路径和正斜线。工具拒绝空文件、目录跳转和两项内容相同的情况。多行共用同一观察文件、无法识别 PNG、JPEG 或 WebP 文件头、日志扩展名超出 `.log`、`.txt`、`.json`、`.jsonl`、`.csv` 时列出试验号留给人工检查。允许多项共用同一导入日志。文件头不能证明截图内容。核对存档标识、日志语义、截图及实机表现仍由复核者负责。准备副本成功返回 0。核查时，格式或引用有误返回 1，尚有未通过项、未检查本地文件或需要核对重复证据和格式时返回 2，全部填写通过且本地证据文件核对完成才返回 0。返回值不代表游戏认证或发布授权。
 
 单件、替换件、摆放数据与各自回读完成后，`import_precision.py` 生成 `precision.csv` 和 `normals.csv`。接着用与回读相同的隔离环境对五个项目分别执行 `point_review.py`，芝大还需先完成 `blender_check.py --joints`。此步从磁盘重新导入并比较分离法线与顶点平均结果。聚合时校验每件 FBX 摘要、版本、三角形数和最小点积，并输出 `point-averaging.csv`。见[角点法线](REPORT-DESIGN.md#角点法线)。
 

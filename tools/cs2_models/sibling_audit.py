@@ -19,7 +19,7 @@ from sibling_data import decode_alt, portable, unpack
 from textures import write_once
 
 TIPS = {
-    "Chicago": "b8f66d52dd301c417c41f76f05e6e3e29bac9c88",
+    "Chicago": "9dc98ecb259ab99bedd6343eea9fede49e6ab8da",
     "Penn": "e2fb8b1c82a0d0b981a6f6c6dbe905dc5e17d157",
     "Columbia": "f81afd2586bc3e09ab13909491bea7f7f8b005b1",
 }

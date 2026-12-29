@@ -51,7 +51,7 @@ class RecordChecks(unittest.TestCase):
             test_save="test",
             evidence="evidence.png",
             reviewer="unit",
-            utc="2026-01-01T12:00:00Z",
+            utc="2026-12-26T12:00:00Z",
             import_log="test.log",
             status="PASS",
         )
@@ -80,14 +80,14 @@ class RecordChecks(unittest.TestCase):
 
     def test_incomplete_reordered_and_failed(self):
         row = dict(self.done, flat_day=UNTESTED, status=UNTESTED)
-        counts, cells, files = inspect(self.empty, dump(self.other, row))
+        counts, cells, files, manual = inspect(self.empty, dump(self.other, row))
         self.assertEqual(counts, {"PARTIAL": 1, UNTESTED: 1})
         self.assertEqual(cells, {"PASS": 7, UNTESTED: 9})
         self.assertFalse(files)
-        for value in ["BLOCKED", "N/A missing feature"]:
+        for value in ["BLOCKED missing project", "N/A missing feature"]:
             row = dict(self.first, flat_day=value, status="BLOCKED")
             self.assertEqual(inspect(self.empty, dump(row, self.other))[0]["BLOCKED"], 1)
-            row.update(slope_day="FAIL", status="FAIL")
+            row = dict(self.done, slope_day="FAIL", flat_day=value, status="FAIL")
             self.assertEqual(inspect(self.empty, dump(row, self.other))[0]["FAIL"], 1)
 
     def test_reject_identity_change_duplicate_omissions_and_false_status(self):
@@ -109,6 +109,43 @@ class RecordChecks(unittest.TestCase):
         ):
             self.assertRaises(ValueError, inspect, self.empty, dump(dict(self.done, **bad), self.other))
 
+    def test_failures_placeholders_and_unrun_rows_need_consistent_records(self):
+        for row in (
+            dict(self.first, flat_day="BLOCKED", status="BLOCKED"),
+            dict(self.first, collision="FAIL", status="FAIL"),
+            dict(self.first, utc="invalid"),
+            dict(self.first, evidence="../x"),
+            dict(self.done, utc="2001-05-02T11:11:00Z"),
+            dict(self.done, utc="9999-11-02T12:00:00Z"),
+            dict(self.done, editor_build="not_run"),
+            dict(self.done, test_save="TBD"),
+            dict(self.done, reviewer="NOT_RUN"),
+            dict(self.done, preset=" N/A "),
+        ):
+            self.assertRaises(ValueError, inspect, self.empty, dump(row, self.other))
+
+    def test_reused_and_unrecognized_observations_need_manual_review(self):
+        from base64 import b64decode
+
+        image = b64decode(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+        )
+        (self.root / "test.log").write_bytes(b"fixture log")
+        for name in ("evidence.png", "other.png"):
+            (self.root / name).write_bytes(image)
+        second = dict(
+            self.done,
+            trial=self.other["trial"],
+            asset="Fixture",
+            location=self.other["location"],
+            evidence="other.png",
+        )
+        raw = dump(self.done, second)
+        self.assertEqual(len(inspect(self.empty, raw, self.root)[3]), 2)
+        self.assertFalse(inspect(self.empty, dump(self.done, self.other), self.root)[3])
+        (self.root / "other.png").write_bytes(b"unrelated script")
+        self.assertEqual(inspect(self.empty, raw, self.root)[3], [second["trial"]])
+
     def test_local_files_only_and_untested_never_pass(self):
         self.assertEqual(inspect(self.empty, self.empty, self.root)[0], {UNTESTED: 2})
         raw = dump(self.done, self.other)
@@ -117,7 +154,7 @@ class RecordChecks(unittest.TestCase):
         (self.root / "test.log").write_bytes(b"")
         self.assertRaises(ValueError, inspect, self.empty, raw, self.root)
         (self.root / "test.log").write_bytes(b"different fixture")
-        counts, cells, files = inspect(self.empty, raw, self.root)
+        counts, cells, files, manual = inspect(self.empty, raw, self.root)
         self.assertEqual(len(files), 2)
         self.assertEqual(counts, {"PASS": 1, UNTESTED: 1})
         self.assertEqual(cells, {"PASS": 8, UNTESTED: 8})
