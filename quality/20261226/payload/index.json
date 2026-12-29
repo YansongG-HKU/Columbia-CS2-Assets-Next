@@ -5,9 +5,9 @@
     "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6.fbx": {
       "base": "separated/StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6.fbx",
       "base_sha256": "fd6477129e30c51bc96476b0e4dcf7efb404aed4868b10b1e39f751fae799c8b",
-      "patch": "35af72a7f41ae1cadf8a7b9864568ba9336e5d480e3552d2aab982b34ee7b990",
-      "sha256": "49abbf713e79fd6b78bcf07c9402d36ef2e0b260f7697a5d157852b1be044ee3",
-      "size": 696284
+      "patch": "678242df8b9dc7405f8fcd0401417ebe186b89ddd1f9a696d862ccd211a57931",
+      "sha256": "16233c8c3fdd6f6909afa47b1112ca972453bae217acf8aee64674feed2648d4",
+      "size": 696220
     },
     "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_BaseColor.png": {
       "base": "reference/StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_BaseColor.png",
@@ -37,9 +37,9 @@
     "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD1.fbx": {
       "base": "separated/StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD1.fbx",
       "base_sha256": "4f34ebe2cf97f27cca5f42e2a6637b9595538479acb7a9b421af4916655189e6",
-      "patch": "b9843b041abcd13df65d9e1d0c31a3592a6064c49976d11df8b36605965020a4",
-      "sha256": "f0acc54a0c3e13bfb5be6e034587639f518d2fe98f1134f40f5ae7e8da9dbfab",
-      "size": 422188
+      "patch": "7c168b13e767f3e6c57fc67279640d16152245e9782af822b9f2a3dc9d659907",
+      "sha256": "70b8d0b317139188dd9593456c15c9109ef40fa06e4c5a9a7be441a1916bc661",
+      "size": 422124
     },
     "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD1_Gls.fbx": {
       "base": "reference/StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD1_Gls.fbx",
@@ -130,7 +130,7 @@
   },
   "format": "cs2-model-checkpoint-1",
   "parts": {
-    "changes.zip.part001": "5435c63cded48009d14b1bfe1db52123f41f452314c1cf3a804d4d8d9c39c320"
+    "changes.zip.part001": "6eaa964bbfb325fe8d1bc1587a089dfea237c2f6b635154ce7e5bc44d2a07e6a"
   },
   "project": "Next",
   "release": "not approved",
