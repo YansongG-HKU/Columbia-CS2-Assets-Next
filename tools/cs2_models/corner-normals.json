@@ -1,0 +1,264 @@
+{
+  "ColumbiaAlmaMaterScan": {
+    "after": "55b5589344129b75fefd21b9b4fd4ceeee5c3e81386eae6f1f1b5a55a4c8f54a",
+    "before": "06437cec8103a20ecd0fb3bae160bf21cf1b96ad587507d79f159930accac226",
+    "corners": 41,
+    "faces": 38,
+    "negative": 37,
+    "reserve": 4,
+    "tangent": true
+  },
+  "ColumbiaAlmaMaterScan_LOD1": {
+    "after": "a08dbbc5065c2668d697c26b295067cf6e0bf172c7877c5b51b9b54c95904328",
+    "before": "9b9e327324fd3e852a9729d332158d1f330c07e62b7b82fd11cb08903601c844",
+    "corners": 75,
+    "faces": 68,
+    "negative": 70,
+    "reserve": 5,
+    "tangent": true
+  },
+  "ColumbiaAlmaMaterScan_LOD2": {
+    "after": "bce216736e2cc35d7d1f8bc678f5f85840545be63abb1024dd744bb74546f48d",
+    "before": "56643cfaa45240dd453177af6bb6c235d76103cd90cfb2cbb0f29dd11722fe27",
+    "corners": 11,
+    "faces": 11,
+    "negative": 11,
+    "reserve": 0,
+    "tangent": true
+  },
+  "NA_CollegeHall_BoyleBenjaminFranklin": {
+    "after": "c587ba86be51f2216d0b86f18685e0a42f4b2841ef888d6604840f5837942b5d",
+    "before": "1f636a3dcbc6c550b080c2b418133bd588c0bdd8e4d3235322e04ee008ecef21",
+    "corners": 136,
+    "faces": 123,
+    "negative": 128,
+    "reserve": 8,
+    "tangent": true
+  },
+  "NA_CollegeHall_BoyleBenjaminFranklin_LOD1": {
+    "after": "c1186dddacebf276df6c875e513f73d983dcf2c8e896e88efd7b46b9db151c50",
+    "before": "d546ef074f1043d83f2fb11b1101bd96fd31c7db3267b8ec0616007e73191d34",
+    "corners": 125,
+    "faces": 108,
+    "negative": 116,
+    "reserve": 9,
+    "tangent": true
+  },
+  "NA_CollegeHall_BoyleBenjaminFranklin_LOD2": {
+    "after": "36908386eacfa4f010b4dff1ae4bd235ce8f2b2541900252ca2ea434880cd075",
+    "before": "1660605adfe4336efeff706b875151f87b098fbb704ea3c9bc30edba19b5348a",
+    "corners": 78,
+    "faces": 70,
+    "negative": 68,
+    "reserve": 10,
+    "tangent": true
+  },
+  "NA_CollegeHall_CharlesLennig": {
+    "after": "bc8134650a53e893beb0173d16e66f1e90d3203ca09acfcfe349d82e50f8986b",
+    "before": "d95e9fff7e118d229c66fe0361e8f560b062a690dca1fe7926774188a7900e9d",
+    "corners": 47,
+    "faces": 45,
+    "negative": 43,
+    "reserve": 4,
+    "tangent": true
+  },
+  "NA_CollegeHall_CharlesLennig_LOD1": {
+    "after": "be329e9ee0908506eb4dbb81b463cf7392615fcd45b5efa00750cf3b5632350f",
+    "before": "ad88030da6fde8cf57256919032919e8b7db20c0a88a2a5ce444db5d1cfbbdc8",
+    "corners": 46,
+    "faces": 45,
+    "negative": 42,
+    "reserve": 4,
+    "tangent": true
+  },
+  "NA_CollegeHall_CharlesLennig_LOD2": {
+    "after": "691840c5d0e2fd095c78eaf75746ddf74f682124300e38dbd47d62d6e70794b1",
+    "before": "05da7d7c5957beea765a345bb49f38fa46311884e9803d6059df54bd1d8d001f",
+    "corners": 40,
+    "faces": 35,
+    "negative": 37,
+    "reserve": 3,
+    "tangent": true
+  },
+  "NA_CollegeHall_WilliamPepper": {
+    "after": "c7a66f5e6895e4d4b2b5fbaade1a3b1156ce82b8da5451af421283f072c0345e",
+    "before": "5618476b3acd40af71423c822d954c0edc1747e3d28b898dda7827081885fa19",
+    "corners": 172,
+    "faces": 158,
+    "negative": 159,
+    "reserve": 13,
+    "tangent": true
+  },
+  "NA_CollegeHall_WilliamPepper_LOD1": {
+    "after": "e8c2018de1a739accf14db338b3845a8e36d12961b1d2620e1e3e89e31bee98a",
+    "before": "71b95f746af5c48bc7fd3018642d9d6d559f59a62f43c7aba416e442319b63e1",
+    "corners": 226,
+    "faces": 203,
+    "negative": 210,
+    "reserve": 16,
+    "tangent": true
+  },
+  "NA_CollegeHall_WilliamPepper_LOD2": {
+    "after": "3c1bd3988c7de3ad84e18c39aad961906399fcf62afa7ceef3b2d5fd034141a8",
+    "before": "e00ae72f1c95d4a6c20c5904d1263c0b2ef5cbdfa8a586d1b4004c12717fdf79",
+    "corners": 209,
+    "faces": 189,
+    "negative": 197,
+    "reserve": 12,
+    "tangent": true
+  },
+  "NA_ColumbiaLowLibrary_13x10_LOD2": {
+    "after": "8d07cdc0a756f9f136efc6d3878f3f41ea7f5e365e6307199b5215a2180ba53f",
+    "before": "7bbe14a4b9792680466da12e5f80cfc2de63d6525481a0ac52061ef21b7af80a",
+    "corners": 513,
+    "faces": 171,
+    "finished": "cfb12f590c83493f1f8975f4734350bbd03427ac5d66330c924c7fb0b68fb4a5",
+    "negative": 85,
+    "reserve": 0,
+    "tangent": true
+  },
+  "NA_ColumbiaMorningsideEagleGlobe": {
+    "after": "feb1f3159e780486208b413268ac1c31a0eb71620942acf83fd95fac263b3ee9",
+    "before": "562297a4d220c9e3ea7d3263a5c0b6b23eff311b6b9fa40ebdcbc24f4c48408f",
+    "corners": 9,
+    "faces": 9,
+    "negative": 7,
+    "reserve": 2,
+    "tangent": true
+  },
+  "NA_ColumbiaMorningsideEagleGlobe_LOD1": {
+    "after": "ef834a6765f80bd26eb1358c3ebb6b169936c6b18a76489c2f76778aed26da56",
+    "before": "5666e5b0c67082d4162452f85d02212ce01e3e891b472104f773b5b94771c0b1",
+    "corners": 7,
+    "faces": 6,
+    "negative": 6,
+    "reserve": 1,
+    "tangent": true
+  },
+  "NA_ColumbiaMorningsideEagleGlobe_LOD2": {
+    "after": "abee1f34a6dc034df0a76c86f41e9d900b4aacdd9ca2a326c63e8279fbeb5e4b",
+    "before": "77cdb8d3207e92a6472a290d7879d81b363c469c0244f4a58dba10e329291e0c",
+    "corners": 3,
+    "faces": 3,
+    "negative": 3,
+    "reserve": 0,
+    "tangent": true
+  },
+  "NA_HamiltonHall_AlexanderHamilton": {
+    "after": "6a9c555973824c45ab59b666f2335f23570c484c965a0ee95c859acef106ce03",
+    "before": "dac1fc3664e01f6feeabfb452c12b575fcac08493fbbed0f64cad5b519371806",
+    "corners": 11,
+    "faces": 10,
+    "negative": 10,
+    "reserve": 1,
+    "tangent": false
+  },
+  "NA_HamiltonHall_AlexanderHamilton_LOD1": {
+    "after": "abe88f3a703c935b1c96905d174656a3a468477634dd3cd4f814bfae45fad816",
+    "before": "ad318607c133a5d0e7d744a1cc039a60debbe44266ab6f5cf2ee5b915441f7ae",
+    "corners": 16,
+    "faces": 14,
+    "negative": 13,
+    "reserve": 3,
+    "tangent": false
+  },
+  "NA_HamiltonHall_AlexanderHamilton_LOD2": {
+    "after": "519062b95630044f516b1b58003830f91f311b6b80302298f11a0c5bf255d820",
+    "before": "ce8432568e4c577d0004dbac84bf46e2e101b9882247a38a4c8437f902562415",
+    "corners": 10,
+    "faces": 8,
+    "negative": 10,
+    "reserve": 0,
+    "tangent": false
+  },
+  "NA_HarperMemorial_CarlVonLinne": {
+    "after": "e951958349c25e1bda9781db5a37458265cc565f88a102d04fd799df83f98019",
+    "before": "619363ab79d59887f249cc768765f570c9aaeffde1e832e0a9995b9029cd1edb",
+    "corners": 131,
+    "faces": 113,
+    "negative": 114,
+    "reserve": 17,
+    "tangent": true
+  },
+  "NA_HarperMemorial_CarlVonLinne_LOD1": {
+    "after": "70443c553d7711c1ad1fd5e3807af0344d4842b6d9c0ac1dbbb82ff15d1c3702",
+    "before": "81fc34ff9565f90828cb5c8232d9baaa2bcac5b3a90d2a0b42ec54271afcac86",
+    "corners": 66,
+    "faces": 61,
+    "negative": 59,
+    "reserve": 7,
+    "tangent": true
+  },
+  "NA_HarperMemorial_CarlVonLinne_LOD2": {
+    "after": "9feb0bc8b26202cf7ae05105094838d250682fbbc1472abe2461275225548cf0",
+    "before": "b0149ebce82d4c57c180e7a71cbd15fb40d8c6c0fb7df22b01460048c652574a",
+    "corners": 59,
+    "faces": 56,
+    "negative": 56,
+    "reserve": 3,
+    "tangent": true
+  },
+  "NA_LewisohnHall_6x4_LOD1": {
+    "after": "8172d01b7157fd006366513e317b519ec1f75a7f1cbc1468ebbfde844d70e0b3",
+    "before": "fecdf02d878c5d6d3448b594f34088eb3952a42d63d93ae3e3e7929aa9d17cb0",
+    "corners": 1526,
+    "faces": 768,
+    "negative": 5,
+    "reserve": 1521,
+    "tangent": false
+  },
+  "NA_Lewisohn_GreatGodPan": {
+    "after": "d9b294480997b912c97a027a5d4c3b7d30c44654d35dafd6bd1a3b9978052ea1",
+    "before": "1fb1681343b4bed0abe2cf8864adeb77fbe697c44bc56d13fc60c3e99beacb2a",
+    "corners": 48,
+    "faces": 44,
+    "negative": 42,
+    "reserve": 6,
+    "tangent": true
+  },
+  "NA_Lewisohn_GreatGodPan_LOD1": {
+    "after": "d0d374815f9865eebf84cf677593e350ec1e30bfa56edc8f15bb57dbcb77e4a0",
+    "before": "99523c863c8c34590f5cda318521da70e30871f29fef261f4e3337c650f20eb5",
+    "corners": 14,
+    "faces": 13,
+    "negative": 12,
+    "reserve": 2,
+    "tangent": true
+  },
+  "NA_Lewisohn_GreatGodPan_LOD2": {
+    "after": "cf99c0865db728f8f3ca04baef29618bd89e225b4029b4bf2ac3e1593e1a2762",
+    "before": "9190b7642d77415d9225a774fda3d8e195e2e26a49424bff2115523c7240017a",
+    "corners": 16,
+    "faces": 16,
+    "negative": 14,
+    "reserve": 2,
+    "tangent": true
+  },
+  "NA_PhilosophyHall_RodinThinker": {
+    "after": "10f22b86f32ae52c1003a927b27d1275bca67ff5fbfab83f5e87ad8c4f99c03c",
+    "before": "30bbf86cea97a76633961965bcdb9dbb531b9fc7c93d24d72b6e82c44844773b",
+    "corners": 75,
+    "faces": 65,
+    "negative": 70,
+    "reserve": 5,
+    "tangent": false
+  },
+  "NA_PhilosophyHall_RodinThinker_LOD1": {
+    "after": "c024f68a109c3360ca972ac7cb15ddbf8a98d5cded2575a87f4e53d384673fa8",
+    "before": "0a2012fa7ddbc71a041245f9e04bcac3b75f64448240810ef4efdf55581b32b2",
+    "corners": 89,
+    "faces": 79,
+    "negative": 80,
+    "reserve": 9,
+    "tangent": false
+  },
+  "NA_PhilosophyHall_RodinThinker_LOD2": {
+    "after": "335dfb5c5f72d88294fc9f0ef15b86dd79f7cd55f0a57c4ab8de9c0026830a6d",
+    "before": "ea7d5487c8cdedddd831522e4077654f1c697a1bf77f5ea40307906d25b122c4",
+    "corners": 73,
+    "faces": 64,
+    "negative": 63,
+    "reserve": 10,
+    "tangent": false
+  }
+}

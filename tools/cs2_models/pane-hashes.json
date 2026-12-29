@@ -1,0 +1,183 @@
+{
+  "BoothHarperCenter_LOD2_Win": {
+    "coverage": true,
+    "input": "7def9ea6173df512d6e42fb46d4ad1f7e18cc94448522a0e59f2acdd423fcd36",
+    "intermediate": "383125f5914245beb6d4b3f34e06a99b4903c3d5159a508c2b216f6a54cd77d3",
+    "original_main": "0be71a5b116cd4951647bf34deac054fe9fbbfc7992ac255b80f8ab9a5ac0a89"
+  },
+  "BurtonJudsonCourts_LOD2_Win": {
+    "clip": true,
+    "input": "daae3aaef5578af6f1fb87bf2f57cc56c3aedbd17ff9a801542cf579b3cfb415",
+    "intermediate": "4eccb63bccbbb74395c0b621252b7df0402936ad09121c3c3518f3fd6441225b",
+    "original_main": "fc2d5fd80d0d237798dac225c86798090379e1f111754602fb625af14678d140"
+  },
+  "CampusNorthResidential_LOD2_Win": {
+    "align": true,
+    "clip": true,
+    "input": "620dc2c3f4fcd9a8910d9dfe3698f9c34dcf9bc51c9fe5e8a778a70d089b4f8f",
+    "intermediate": "0623376bed811d026badfd92b66dd18534b20ba79e57e3029f726bc1b06ea36b",
+    "original_main": "e14a6f10bfb398616c329c5147619a99d518526f4105038725c4f4f7b3471b67"
+  },
+  "CobbLectureHall_LOD1_Win": {
+    "clip": true,
+    "input": "49d69a8904a241d9da88df9aaff470e96f469e4e4684e475e508ff4edea5a73d",
+    "intermediate": "9525937068f09f612a24aac01b010fba94b160224feb96a991285e4abaec846b",
+    "original_main": "fa756d37d5cdfe5dad94a03c74e5ee05a7c60cd113bbadddf3bdb120aa684575"
+  },
+  "CobbLectureHall_LOD2_Win": {
+    "coverage": true,
+    "input": "0b25f03edb7d8c603b786944479ce6eae99d1ec522319326a4c182f08e4b5dcc",
+    "intermediate": "19eaacf21dbee82071212d74f07e70e845db76213fb3980c99dd83e725fccc45",
+    "original_main": "fa756d37d5cdfe5dad94a03c74e5ee05a7c60cd113bbadddf3bdb120aa684575"
+  },
+  "CobbLectureHall_Win": {
+    "clip": true,
+    "input": "dc24a2494f1415740261332f173eba1d60a7cb6e2da72b14380b4b73c0e19aca",
+    "intermediate": "fa756d37d5cdfe5dad94a03c74e5ee05a7c60cd113bbadddf3bdb120aa684575",
+    "original_main": "fa756d37d5cdfe5dad94a03c74e5ee05a7c60cd113bbadddf3bdb120aa684575"
+  },
+  "DAngeloLawLibrary_LOD2_Win": {
+    "clip": true,
+    "coverage": true,
+    "input": "5af13141975815160cd4e33b34caa1bd8a547a221de2a2729dbaff115b42e5fd",
+    "intermediate": "2a767cb0378be627295c2d8cbbde3d04dfcd10ea0172a0678de3814dc398ace0",
+    "original_main": "a544c05ca2dc8d23dba30afc3027de22319b229feebbcbbd6cb43b9dc1f86392"
+  },
+  "FosterHall_LOD1_Win": {
+    "coverage": true,
+    "input": "0b2fa19a5e53f86ba159046709dbb23423ee49afb1d7aa4d5672d62617949eb5",
+    "intermediate": "bccace5d4e5c23cb04015fce02bc87e3f5b40feac1948fa8af278cddc50b55dd",
+    "original_main": "22afdf6ae52a28621b15e0794bcc110f11fbb675ceb15516c91ef4d8399aaeb2"
+  },
+  "FosterHall_LOD2_Win": {
+    "coverage": true,
+    "input": "edfb0ccb07a55ac811b8e469556649f6de1e95800155fec83a732af7b7b3a2eb",
+    "intermediate": "b1645fb20c60e39281fcbfae97971cce7a4f394516c64f790e1fcc4025b28e38",
+    "original_main": "22afdf6ae52a28621b15e0794bcc110f11fbb675ceb15516c91ef4d8399aaeb2"
+  },
+  "GordonParksArtsHall_LOD2_Win": {
+    "align": true,
+    "clip": true,
+    "input": "630b924b86fe4ab42a516eb6643d9ffa9f055a178582a797309837b65d9ca5ed",
+    "intermediate": "20220dbedf9067e7c9ee9d8e7384b14090a049d62621879d08b5beec8de17b9a",
+    "original_main": "cf99447681b57fef198f1292f93fe2f7501344e9a8bab82a66ce30a8ebcfe3f6"
+  },
+  "NA_AveryHallTrial_6x4_LOD2_Win": {
+    "clip": true,
+    "input": "5a946767ab5ddd07858e3e4d451fc4802a47c4185c9418986c9f71f0f76867c5",
+    "intermediate": "20b35aaf517d7c618135f43c2520191bb728fc6c978e16f64cbfc361cce98fe3",
+    "original_main": "46de9ab4c82070faec1aab38ad5d0a6d1ddc8796f6dd585e5a8626d2ab62677a"
+  },
+  "NA_VanPeltLibrary_18x6_LOD2_Win": {
+    "clip": true,
+    "input": "a70dcbf7e17d64e34ba9690eb4f392a408f30f83e0731d156f6abfbb61168607",
+    "intermediate": "0853b21d091ba3c3d896b81ca6666cabbb0fc54453e6fdfad17c34bcb02f1b21",
+    "original_main": "2e3394b4361fe5151163b4826a0115792aa4456bb9b7c43a669a8a0a71745bee"
+  },
+  "NeubauerCollegium_LOD2_Win": {
+    "clip": true,
+    "input": "00e613d221e20577583cb9c76ddee3f95aeaf27c0491c72706df541ea40cae58",
+    "intermediate": "75de4e79ba1b5ec3fdbee95660d2bf13d6dbc1c6001cd47552318c68a4fe7cac",
+    "original_main": "d1493d255c8af6df3e4cef273487392a58860fea9a0f8ee1c9a40bb27efc8002"
+  },
+  "RGGEast_LOD2_Win": {
+    "clip": true,
+    "coverage": true,
+    "input": "04f37a2d14b36f0430abea26075f61d3a3a67e2bad5ad82dc691c0f35726cb4e",
+    "intermediate": "1938e93b5d3be1eac85974433cc01fbba5f334c572f5c251633e699453b3ca00",
+    "original_main": "b201182590e9e2cffe0d158e54d209e27b464d7f32e1d4959bc17a7c1fbbe152"
+  },
+  "RGGWest_LOD2_Win": {
+    "clip": true,
+    "input": "e9daa82bedf42b0ad1c0057519773bda774969599908c167b6f7e82b1f941ede",
+    "intermediate": "f9f90e6418c99a2bdc293f22020cb0ceede80d82675803975a7e92475a8334a5",
+    "original_main": "724b038588ccf7d0d8aca295bcf2c0c3a49152ad9b88d8fccaf761048ed51ff5"
+  },
+  "RatnerAthletics_LOD2_Win": {
+    "clip": true,
+    "input": "f68f281347bc503d863c2ff240fc776ed991597c48f3c82add963c65cd297ec9",
+    "intermediate": "0e329174bc291142f45eb8e91d429f9db53b4b05bf4b89f4b6059c9b2d8ed23e",
+    "original_main": "eadff88024bb1082abd323e07bace67b61ec68111bb729e7cc1ec522cb1ccf41"
+  },
+  "RegensteinLibrary_LOD1_Win": {
+    "clip": true,
+    "input": "be27a4e0d295e8b50bf1c7df03df22cb653d1f84acffc3da731aa5646d6cdfa0",
+    "intermediate": "e3298eefd3f2915ba02dc03b706dc6e725e9198f640f0772afae7cf9c23a40ba",
+    "original_main": "79fe0ef752a8bff9ac4327dd42f30e8d7786958a7bdc39eaba21f931179a5b12"
+  },
+  "RegensteinLibrary_LOD2_Win": {
+    "clip": true,
+    "input": "48074fa379287b1b3b88351c26f62abddb4e31298c203b569581e056508b67df",
+    "intermediate": "7f511940324abf96b6afb619b696297429726f5f88e5ca780872f707f0d67b29",
+    "original_main": "79fe0ef752a8bff9ac4327dd42f30e8d7786958a7bdc39eaba21f931179a5b12"
+  },
+  "RegensteinLibrary_Win": {
+    "clip": true,
+    "input": "22cc51ee7930e96fee8cb1b726b9c25237b344aac273faa5e87e6dc94cdc3511",
+    "intermediate": "79fe0ef752a8bff9ac4327dd42f30e8d7786958a7bdc39eaba21f931179a5b12",
+    "original_main": "79fe0ef752a8bff9ac4327dd42f30e8d7786958a7bdc39eaba21f931179a5b12"
+  },
+  "RobieHouse_LOD2_Win": {
+    "clip": true,
+    "input": "acb216f3be7aa7e58c489f46abe3397630760e5cb6f788c8837589168b8051d8",
+    "intermediate": "3240d258192ee6f89340c027301493b1ca7e6fcd566321219f9625a742aa1f85",
+    "original_main": "fe573ad1e581e89cc22e2dac5b0b09622426ea3a0746868276f654170bca02b2"
+  },
+  "RosenwaldWalker_LOD2_Win": {
+    "clip": true,
+    "input": "572ba13fe7289bd07a7bc79249e644d8c2bb99f026709aab0a36335931c3f563",
+    "intermediate": "79d8dd2a256208a0363cb33b3413a04c800e3489a9ab24ca902f550ba5090ebb",
+    "original_main": "8fc3c5d7a938d5731a7091316afb46accbf1ffa1006d7ae70f8fb88bd07a9d0f"
+  },
+  "SaiehHall_LOD2_Win": {
+    "clip": true,
+    "coverage": true,
+    "input": "b1cee3d54e74a4ef82b31849924c5422f2b144531beb54856ff31a9be7315526",
+    "intermediate": "387869d5c623fd41362cdb51e41b1e87806c64aef25270766cb8a3c3b1796c27",
+    "original_main": "871c80af770b7667361bd979f813b35d8201155ed8117ae0f52c5b2979bc2764"
+  },
+  "SaiehNorthPavilion_LOD2_Win": {
+    "coverage": true,
+    "input": "9ab31351adce2bf6720b8956e695402e6271c82abfefde624553e4d19285b8c2",
+    "intermediate": "a909699779a27cac21bf5e85cdcf303658cad3874191cae2367181ffc6b01f48",
+    "original_main": "3faf423bee8fbdce4162a569c9ed04e7f09bb8e34abc60b833fa5709458ac202"
+  },
+  "SaiehWoodlawn5740_LOD2_Win": {
+    "coverage": true,
+    "input": "99969327b77a7b1316fcaf6ce2cd551ee8994d34d9d32f0ebdbf378634d40080",
+    "intermediate": "f2d5f37f95cee24ccb7137627079a28ceaffa3c59288ab29f2b35f5cfefd8334",
+    "original_main": "11a8ff21f47018603bcc827741c405769d5b77619869378dd870233900a29a74"
+  },
+  "SnellHitchcock_LOD2_Win": {
+    "align": true,
+    "clip": true,
+    "coverage": true,
+    "input": "ff3852d439b47c8e418a7f7e11f4b352abbc6aad1be5a9652331c5fa61cca252",
+    "intermediate": "b1946c27e2f1a2c1c9bbc23a9b2a702b931d101709862fa564d728f3bf12a0f1",
+    "original_main": "389f06422f68360663d15e20994ec555e56b8a68957b15963ee89ce5f4366754"
+  },
+  "StuartHall_LOD2_Win": {
+    "coverage": true,
+    "input": "81a90255251fe8f5e8e6fdafdfdecd91ac150918e69e74cf4c87ade972ee0397",
+    "intermediate": "0befd611eec69ef6dfdaa0e7c7f372afcb937985ebb7c0ca3573f7e3f663808d",
+    "original_main": "018767749f21a8d60cf7cd2580cd57cf810dbe9de53607f8d3f4c4859b12121e"
+  },
+  "SwiftHall_LOD1_Win": {
+    "clip": true,
+    "input": "4cbb0409eb934684df356697c405b86a9476e54110adfb05957be3ac89298936",
+    "intermediate": "ec82011cd06993af29d7a3afa144f3dfc4fad596952b67e0ecc103310b9ee68a",
+    "original_main": "b84e735b87acbd4797da6bd654143beeae79ffa2cdbaba9fbe11f7d13ed3742c"
+  },
+  "SwiftHall_LOD2_Win": {
+    "clip": true,
+    "input": "1492c024eb1ee8b197762a9218f122aa5229e50060d0026e1fa14aa97f63fcff",
+    "intermediate": "65bbdd06acdddb94a35ddcf718ddb600b3847d55bbb9dbf1f4c90faececb6d04",
+    "original_main": "b84e735b87acbd4797da6bd654143beeae79ffa2cdbaba9fbe11f7d13ed3742c"
+  },
+  "SwiftHall_Win": {
+    "clip": true,
+    "input": "fe60975dc06efe52462e0a1bdcf4378136d6f90961f18bf82062ca4021466d82",
+    "intermediate": "b84e735b87acbd4797da6bd654143beeae79ffa2cdbaba9fbe11f7d13ed3742c",
+    "original_main": "b84e735b87acbd4797da6bd654143beeae79ffa2cdbaba9fbe11f7d13ed3742c"
+  }
+}

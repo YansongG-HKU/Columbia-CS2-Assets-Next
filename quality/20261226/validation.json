@@ -1,0 +1,169 @@
+{
+  "bodies": 3,
+  "body_edits": 2,
+  "chapel_oculus": {
+    "NA_StPaulsChapelTrial_4x6": {
+      "after": "24395e6859cc6d31609a9c08ce59f738516cd08c158a3b6fde27e62dd3a52b5b",
+      "aperture": {
+        "body_crossings": 0,
+        "faces": [
+          16,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182
+        ],
+        "front_clear_lower_m2": 2.9678006,
+        "max_support_m": 0.0499982,
+        "min_support_m": 0.0499957,
+        "open_faces": 18,
+        "pane_m2": 3.09017,
+        "probes": 774
+      },
+      "before": "7bc092bd49c59ac92e146eaf870f11dd4f41cda3fc993eb11a4a36a162e2313c",
+      "change": 0,
+      "output": "27d0e863390fd42590098f6991aa97b8cfe49ff5fe37f3c7b355ad36d0c93692"
+    },
+    "NA_StPaulsChapelTrial_4x6_LOD1": {
+      "after": "1405f900c5a3946a5fcf8731c25583741b6247042203739611ccf58f7568b73e",
+      "aperture": {
+        "body_crossings": 0,
+        "faces": [
+          16,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182
+        ],
+        "front_clear_lower_m2": 2.9678006,
+        "max_support_m": 0.0499981,
+        "min_support_m": 0.0198346,
+        "open_faces": 18,
+        "pane_m2": 3.09017,
+        "probes": 774
+      },
+      "before": "6341fe0cc2a50c88ec6dfd99566b287174ea7c89cfa430d33a9b16d91b450141",
+      "change": 120,
+      "output": "c8ebfe41fccdaf21d64831620591684b028192a81214e06986c497a7d3f1e48f"
+    },
+    "NA_StPaulsChapelTrial_4x6_LOD2": {
+      "after": "0ac46da23b3e7eb5e44c56d5ef554f65682057170ae35d1882f97126d30164d0",
+      "aperture": {
+        "body_crossings": 0,
+        "faces": [
+          682,
+          683,
+          684,
+          685,
+          686,
+          687,
+          688,
+          689,
+          690,
+          691,
+          692,
+          693,
+          694,
+          695,
+          696,
+          697,
+          698,
+          699
+        ],
+        "front_clear_lower_m2": 3.09017,
+        "max_support_m": 0.1399939,
+        "min_support_m": 0.1399916,
+        "open_faces": 18,
+        "pane_m2": 3.09017,
+        "probes": 774
+      },
+      "before": "75c794f457f68665429064a236537b2b6e3151cd2ebf7f0aacf4a1626800832f",
+      "change": 0,
+      "output": "0ac46da23b3e7eb5e44c56d5ef554f65682057170ae35d1882f97126d30164d0"
+    },
+    "NA_StPaulsChapelTrial_4x6_LOD2_Win": {
+      "after": "0be6b56ee7ad816fe66cc2cc004c2e3a8c88cbda14e402cb2c890eed6907fc35",
+      "before": "93683208e3b51775cb1b664198d7435fe651e56fa510577d20341ab36a300421",
+      "change": 18,
+      "output": "0be6b56ee7ad816fe66cc2cc004c2e3a8c88cbda14e402cb2c890eed6907fc35"
+    }
+  },
+  "checked_fbx": 8,
+  "conflict_pixels_after": 0,
+  "conflict_pixels_before": 246538,
+  "counts": {
+    "building": 1
+  },
+  "editor": "untested",
+  "extra_camera_conflict_pixels": 0,
+  "families": 1,
+  "files": {
+    ".fbx": 8,
+    ".json": 1,
+    ".png": 10
+  },
+  "front_support_3m": 66478,
+  "index_sha256": "a992d3893cb694db83d6a30b23adb4cd2ad20d200c52270adda7d26b98020b6d",
+  "inspection": {
+    "inspect": 1
+  },
+  "perspectives": {
+    "bodies_by_view_count": {
+      "168": 3
+    },
+    "comparisons": 0,
+    "edits": 0,
+    "max_delta_m": 0,
+    "placements": 0,
+    "standalone_after": 0,
+    "standalone_before": 0,
+    "supplementary_views": 168,
+    "table_sha256": "5f60a4273ff455ac2e340a076917db57d5563a4662ccf00a06f3d36726ea353d",
+    "within_member_after": 0,
+    "within_member_before": 0
+  },
+  "plan": "15ad0dc229f1c0e118df8f822f39c3aac40d80888db79c3e6c841d747b4377cd",
+  "precision": {
+    "collapsed_uv16": 4499,
+    "inverted_uv16": 69,
+    "meshes": 8,
+    "micro_triangles": 0,
+    "placements": 0,
+    "restored_corners": 0,
+    "table_sha256": "c90f0e285f83526f781123959de9d941d203230967daf88f5b7b925fb2406698",
+    "tangent_edits": 0
+  },
+  "project": "Next",
+  "release": "not approved",
+  "revision": "50edf4edc301264c4ca72c83bf1f55bb3b960cfe",
+  "sheet_tiers": 2,
+  "window_probes": 66478,
+  "window_tiers": 3,
+  "withheld": []
+}

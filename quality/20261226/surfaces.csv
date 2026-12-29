@@ -1,0 +1,3 @@
+﻿project,asset,tier,shader,uv_area,max_stretch,blender_stretch,blender_uv_fp32_identical,floor_probes,floor_hits,min_clearance_m,max_clearance_m,surface_m2,projected_gap_m2,beyond_01mm_m2,overhead_hits,coplanar_pairs,coplanar_pair_area_m2
+Next,NA_StPaulsChapelTrial_4x6,Main,Gls,0.6193057839,1.0000222,1.0000214961343823,True,,,,,,,,,0,0.0
+Next,NA_StPaulsChapelTrial_4x6,LOD1,Gls,0.6193057839,1.0000222,1.0000214961343823,True,,,,,,,,,0,0.0

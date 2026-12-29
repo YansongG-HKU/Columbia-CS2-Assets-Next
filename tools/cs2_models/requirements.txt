@@ -1,0 +1,16 @@
+# Offline inspection and mesh preparation, CPython 3.11 x64.
+# Blender is a separate environment. See README.md.
+numpy==2.2.6
+scipy==1.17.1
+numba==0.63.1
+llvmlite==0.46.0
+shapely==2.1.2
+ufbx==0.0.13
+Pillow==12.3.0
+opencv-python==4.13.0.92
+trimesh==5.2.6
+manifold3d==4.0.0
+networkx==3.6.1
+embreex==4.4.0.post1
+zstandard==0.25.0
+playwright==1.59.0

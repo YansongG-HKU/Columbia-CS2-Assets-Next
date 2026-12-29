@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; img-src 'self' file: blob: data:; script-src 'self' file:; connect-src blob:;">
+<title>__ASSET__ · 三维复核</title>
+<link rel="stylesheet" href="../orbit.css">
+<script defer src="../orbit.js"></script>
+</head>
+<body>
+<header>
+<div class="name"><a id="back" href="../../index.html">← 模型检查册</a><span> / </span><span id="group"></span><h1>__ASSET__</h1></div>
+<div class="top">
+<div class="mode" id="source" role="group" aria-label="版本"><button value="a">修订候选</button><button value="b">原始输入</button></div>
+<div class="mode" id="level" role="group" aria-label="距离档位"><button value="0">近景</button><button value="1">中景</button><button value="2">远景</button></div>
+</div>
+</header>
+<main>
+<section id="viewport" aria-label="模型视图">
+<canvas id="scene" tabindex="0" aria-label="三维视图，方向键旋转，加减键缩放，Home 复位，鼠标单击选面"></canvas>
+<img id="fallback" hidden alt="相同模型的静态投影">
+<div id="stage"></div>
+<div id="busy" role="status">正在读取本地模型…</div>
+<div id="views" role="group" aria-label="预设方向">
+<button value="default" aria-label="复位视角" title="复位视角">复位</button>
+<button value="top">俯视</button><button value="z">+Z</button><button value="-z">−Z</button><button value="x">+X</button><button value="-x">−X</button>
+</div>
+<div class="tools" id="lens"><button aria-label="放大" value="in">＋</button><button aria-label="缩小" value="out">－</button></div>
+</section>
+<aside>
+<section class="metrics"><div>主体三角形<strong id="body"></strong></div><div>含子网格<strong id="total"></strong></div></section>
+<section id="chapelEntry" hidden>
+<h2>入口圆窗</h2>
+<p>固定正面视角，在原始输入与修订候选之间切换，再对照三档的窗框和玻璃。</p>
+<button type="button" id="focusEntry">近看入口圆窗</button>
+</section>
+<section id="outlineView" hidden>
+<h2>轮廓对照</h2>
+<p id="outlineGuide"></p>
+<button id="outlineReset" type="button">还原测量方向</button>
+</section>
+<section id="placements" hidden>
+<h2>组合安放</h2>
+<select id="member" aria-label="选择建筑或道具"></select>
+<p id="placementInfo"></p>
+<div id="joins" hidden>
+<h2>拼装接缝</h2><p id="joinInfo"></p>
+<select id="joint" aria-label="定位原组合接缝"></select>
+<p id="jointDetails"></p>
+</div>
+<div id="spot" hidden><h2>原场景偏差</h2>
+<select id="residual" aria-label="选择原场景偏差点"></select>
+<p id="residualInfo"></p></div>
+</section>
+<section id="deckPanel" hidden>
+<h2>桥面与净空</h2>
+<select id="deckPath" aria-label="选择桥面区段或细缝"></select>
+<p id="deckReading" aria-live="polite"></p>
+<p>沿桥面检查宽 1.50 米、高 2.00 米的区域。仅展示网格测量，通行与碰撞需在游戏内验证。</p>
+</section>
+<section><h2>显示方式</h2>
+<div id="style" class="modes" role="group" aria-label="显示方式"><button value="base">基础色</button><button value="normal">法线</button><button value="wire">三角网</button><button value="risk">窗面复核</button></div>
+<p id="hint"></p>
+<div class="toggles"><label><input type="checkbox" id="showBody" checked>主体</label><label><input type="checkbox" id="showParts" checked>子网格</label><label><input type="checkbox" id="showGrid" checked>8 米网格</label></div>
+</section>
+<section id="gradePanel" hidden>
+<h2>底面与坡地</h2>
+<p id="gradeInfo"></p>
+<select id="gradeMode" aria-label="选择底面与坡地参考">
+<option value="off">关闭接地标记</option>
+<option value="zero">显示零标高底面</option>
+<option value="xp">沿 +X 上升 5%</option>
+<option value="xn">沿 −X 上升 5%</option>
+<option value="zp">沿 +Z 上升 5%</option>
+<option value="zn">沿 −Z 上升 5%</option>
+</select>
+<p id="gradeReading" aria-live="polite" hidden></p>
+<button id="gradeBottom" type="button">仰视底部</button>
+</section>
+<section id="sightPanel" hidden>
+<h2>整栋视线</h2>
+<p id="sightInfo"></p>
+<select id="sightFace" aria-label="定位待复核窗面"></select>
+<div id="sightJump">
+<input id="sightNumber" type="number" min="1" step="1" value="1" aria-label="窗面三角形编号">
+<button id="sightView" type="button">查看方向</button>
+<button id="sightReset" type="button">清除</button>
+</div>
+<output id="sightText" aria-live="polite"></output>
+</section>
+<section id="cutStudy" hidden>
+<h2>窗面与主体相交</h2>
+<p id="cutInfo"></p>
+<label id="cutToggle"><input id="showCuts" type="checkbox">透视显示蓝色交线</label>
+<select id="cutLocation" aria-label="查看选中的窗墙交线"></select>
+<output id="cutPoint" aria-live="polite"></output>
+</section>
+<section><h2>子网格与贴图</h2><div id="legend"></div><p id="texture"></p></section>
+<section><h2>选面检查</h2><output id="face" aria-live="polite"></output></section>
+<p class="small">拖动旋转，右键平移，滚轮缩放。可用方向键、＋ / − 和 Home。档位切换保留观察位置。</p>
+<p class="small">按 FBX 米制坐标显示。只模拟基础色、透明裁切和简化光照，子网格用类别色标识。实际材质和切换距离需进编辑器核对。</p>
+</aside>
+</main>
+<noscript>请打开模型检查册查看静态预览。</noscript>
+<script type="application/json" id="manifest">__INFO__</script>
+__CHUNKS__
+</body>
+</html>
