@@ -1,0 +1,122 @@
+{
+  "alternate_versions": {
+    "alternate_mesh_files": 0,
+    "atlas_checks": 0,
+    "other_obj": 0,
+    "patches": 0,
+    "pending": 0,
+    "verified": 0
+  },
+  "archives": 2,
+  "basis": "next_separated_body_with_verified_retained_corners",
+  "blender_source_counts": {},
+  "format": "cs2-input-ledger-1",
+  "members": {
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6.fbx": {
+      "folder": "separated",
+      "sha256": "fd6477129e30c51bc96476b0e4dcf7efb404aed4868b10b1e39f751fae799c8b",
+      "state": "selected"
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_BaseColor.png": {
+      "folder": "reference",
+      "sha256": "0fcc7544001f81095ef81de8a87e34b049af6fba7230e7137ae17986c583792b",
+      "state": "selected"
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_ControlMask.png": {
+      "folder": "reference",
+      "sha256": "3573d60cb37a957bbdfd5300c9c07b512654099419080626c70dc36e74eadd33",
+      "state": "selected"
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_Emissive.png": {
+      "folder": "reference",
+      "sha256": "85943ce146e0fe3a059601f2aa1b40e3707b11ef85a02f703bb7dbb6e69e191d",
+      "state": "selected"
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_Gls.fbx": {
+      "folder": "reference",
+      "sha256": "1e3f2b77c4085bcb05a870e7d445820ea1792465d8673e8b35c026b63477285e",
+      "state": "selected"
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD1.fbx": {
+      "folder": "separated",
+      "sha256": "4f34ebe2cf97f27cca5f42e2a6637b9595538479acb7a9b421af4916655189e6",
+      "state": "selected"
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD1_Gls.fbx": {
+      "folder": "reference",
+      "sha256": "5d7c7727cc04e66d04296096dfc74e849ee1406eefacbdeed52e0c183501730f",
+      "state": "selected"
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD1_Win.fbx": {
+      "folder": "reference",
+      "sha256": "04942baff6cb0b507544a9fcda1f7179ad17a7ce0530010a0a26e90019801de3",
+      "state": "selected"
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD2.fbx": {
+      "folder": "separated",
+      "sha256": "34a7a316e97fa8695940f2f747e039313e3d15ee5cea0950be9d6f54fe5edf0d",
+      "state": "selected"
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD2_BaseColor.png": {
+      "folder": "reference",
+      "sha256": "0e1a667c954593f5a94f552fe5d5d6dc4d47b5336ce55c3c7b243cf4e0c7ec93",
+      "state": "selected"
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD2_ControlMask.png": {
+      "folder": "reference",
+      "sha256": "265c2b506267a5006e5b110f2be7a84d587e0788ea4b3ae82c27141e6fc0c0a0",
+      "state": "selected"
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD2_Emissive.png": {
+      "folder": "reference",
+      "sha256": "1e97dc5b9b2d6939038691f3108ca571a704f4730b82ecc6693bf1ade021f026",
+      "state": "selected"
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD2_MaskMap.png": {
+      "folder": "reference",
+      "sha256": "87821a8500c93662aa726cdd39035a50ec3632e961a3bb1523b4960af709bb15",
+      "state": "selected"
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD2_Normal.png": {
+      "folder": "reference",
+      "sha256": "5adf0a21d14548ea83d6ffabe58846de168de7f23c9f7b362d316205dae48360",
+      "state": "selected"
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD2_Win.fbx": {
+      "folder": "reference",
+      "sha256": "1e20e16afb604b1cb5a49617cae7f41b8412a4b326416b967e7d11cd5e17f8c0",
+      "state": "selected"
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_MaskMap.png": {
+      "folder": "reference",
+      "sha256": "c96372f0205894d7a45644c2373dc627d4b7fb139ddd8361c1951786b5adf81f",
+      "state": "selected"
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_Normal.png": {
+      "folder": "reference",
+      "sha256": "1bd169914091e312a898acf91185bad5a3898f1aed928358a9e5d3a11d079eab",
+      "state": "selected"
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_Win.fbx": {
+      "folder": "reference",
+      "sha256": "accd4341e3b96ce7483d618957e46feca06391d951e1be6ea8a551cfe43f3fe4",
+      "state": "selected"
+    },
+    "StPaulsChapelTrial/settings.json": {
+      "folder": "reference",
+      "sha256": "b9a4a5b35b1034a8dcf93fb71ef39fd212668354358be993947730238b6e6a70",
+      "state": "selected"
+    }
+  },
+  "other_exports": {
+    "distinct_exports": 3,
+    "other_export_paths": 3
+  },
+  "project": "Next",
+  "revision": "50edf4edc301264c4ca72c83bf1f55bb3b960cfe",
+  "selection": {
+    "selected": 19
+  },
+  "source_complete": true,
+  "withheld": {}
+}
