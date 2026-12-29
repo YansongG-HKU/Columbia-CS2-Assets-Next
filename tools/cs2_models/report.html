@@ -32,6 +32,13 @@ small,.muted,header p,footer{font-size:13px;color:var(--muted)}
 .stat span,.stat em{display:block;font-size:13px;color:var(--muted);font-style:normal}
 .stat b{display:block;font-family:"Segoe UI",sans-serif;line-height:1.12;font-weight:600;font-size:clamp(24px,2.5vw,36px);letter-spacing:-.02em;margin:4px 0}
 .stat[data-warn="1"] b,.warn{color:var(--warn)}
+.costScan{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.costScan button{background:none;border:0;color:var(--accent);padding:3px 0;font-size:inherit;min-height:28px}
+.costScan b{border-bottom:1px solid var(--accent);margin-left:5px}
+.costScan button:hover b{color:var(--ink);border-color:var(--ink)}
+.costScan small{margin-left:auto}
+@media(max-width:940px){.costScan{gap:2px 16px}.costScan small{margin:0}.costScan button{min-height:38px}}
+@media(max-width:580px){.costScan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 6px;font-size:12px}.costScan :is(strong,small){grid-column:1/-1;font-size:12px}.costScan button{text-align:left;white-space:normal}.costScan b{display:block;margin-left:0;width:max-content}}
 .tool{display:grid;gap:4px;min-width:0}
 .tool span{font-size:13px;color:var(--muted)}
 .toolbar{align-items:end;padding:17px 0}
@@ -186,11 +193,17 @@ td,th{font-size:12px;padding:8px 2px}td:first-child,th:first-child{width:18%}.sw
 </header>
 <div id="omitted"></div>
 <section class="stats" aria-label="全部项目汇总" id="stats"></section>
+<section class="costScan" aria-label="按整件面数查看全部建筑">
+<strong>全部建筑 · 含子网格</strong>
+<button type="button" id="totalMid">中景至少为近景一半 <b></b></button>
+<button type="button" id="totalFar">远景超过 500 面 <b></b></button>
+<small>点击查看全库结果。两项可重叠，仅供排查开销。</small>
+</section>
 <form class="toolbar" id="filter" role="search">
 <label class="tool"><span>搜索名称或目录</span><input id="search" type="search" maxlength="120" autocomplete="off" placeholder="例如 Chapel"></label>
 <label class="tool"><span>仓库</span><select id="project"><option value="">全部仓库</option></select></label>
 <label class="tool"><span>检查项</span><select id="tag">
-<option value="">全部检查项</option><option value="budget">建筑主体超出建议</option><option value="extras">远景子网格多于主体</option><option value="averaging">顶点平均法线风险</option><option value="window">窗面与房间映射</option><option value="material">材质与法线</option><option value="shape">轮廓变化</option><option value="lot">地块与地基</option><option value="site">草地、道具与光源坐标</option>
+<option value="">全部检查项</option><option value="budget">建筑主体超出建议</option><option value="totalMid">整栋中景 ≥ 近景一半</option><option value="totalFar">整栋远景 &gt; 500 面</option><option value="extras">远景子网格多于主体</option><option value="averaging">顶点平均法线风险</option><option value="window">窗面与房间映射</option><option value="material">材质与法线</option><option value="shape">轮廓变化</option><option value="lot">地块与地基</option><option value="site">草地、道具与光源坐标</option>
 </select></label>
 <label class="tool"><span>状态</span><select id="status"><option value="">全部状态</option><option value="review">需修订</option><option value="inspect">需目检</option><option value="checked">离线已核</option></select></label>
 <button type="reset">重置</button>
@@ -198,7 +211,7 @@ td,th{font-size:12px;padding:8px 2px}td:first-child,th:first-child{width:18%}.sw
 <p id="alert" role="status"></p>
 <main class="layout">
 <aside aria-label="检索结果">
-<div class="top"><strong id="matches" aria-live="polite"></strong><small>按记录计数</small></div>
+<div class="top"><strong id="matches" aria-live="polite"></strong><small id="orderNote">按记录计数</small></div>
 <div id="list"></div>
 <label class="mobile tool"><span>选择模型</span><select id="mobile"></select></label>
 </aside>

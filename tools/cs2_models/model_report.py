@@ -217,10 +217,8 @@ def record(project, info, assessment, revision, measured):
     if name == "NA_FranklinField_28x25" or "FranklinField" in name:
         special.append("体育场按整体尺度同时检查固定 15 厘米和半像素的深度差，近看仍应使用主模型。")
     status = "review" if flags else "inspect" if notes else "checked"
-    tags = []
     components = lod_costs.breakdown(info)
-    if info["total"][2] > 2 * info["body"][2]:
-        tags.append("extras")
+    tags = lod_costs.cost_tags(kind, info["body"], info["total"])
     if any("building_lod" in x for x in flags):
         tags.append("budget")
     if any("window" in x or "room" in x or "_Win" in x for x in flags + notes):

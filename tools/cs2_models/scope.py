@@ -19,16 +19,29 @@ def select_inputs(root, record, project, withhold=False):
         record["commit"] == recovery["commit"] and not recovery["unavailable"],
         "Unresolved revision or missing source archives",
     )
+    if record["commit"] == CAMPUS:
+        require(
+            project == "Chicago"
+            and sha(json.dumps(expected, sort_keys=True, separators=(",", ":")).encode()) == CHECKPOINT,
+            "Unexpected campus manifest",
+        )
     if not withhold:
         require(record["complete"] and not record["pending"], "Resolve missing hashes before full build")
+        if record["commit"] == CAMPUS:
+            require(
+                recovery.get("complete") is True and recovery.get("missing") == {},
+                "Refresh the campus recovery before including the prop",
+            )
+            for name, digest in expected.items():
+                if name.startswith(FOLDER):
+                    path = root / "reference" / name
+                    require(
+                        path.is_file() and sha(path.read_bytes()) == digest, "Unverified prop file " + name
+                    )
         return expected, {}
     require(
         project == "Chicago" and record["commit"] == CAMPUS and not record["complete"],
         "Withholding is specific to one incomplete campus revision",
-    )
-    require(
-        sha(json.dumps(expected, sort_keys=True, separators=(",", ":")).encode()) == CHECKPOINT,
-        "Unexpected campus manifest",
     )
     pending = set(record["pending"])
     require(

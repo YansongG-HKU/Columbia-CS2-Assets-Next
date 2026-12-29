@@ -185,6 +185,39 @@ class MaterialChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             forward_normals(Image.new("RGB", (1, 1)))
 
+    def test_complete_campus_cannot_skip_recovery_pins(self):
+        import json
+        from unittest.mock import patch
+
+        from pack import sha
+        from scope import FOLDER, ORIGINALS
+
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            evidence = folder / "recovery.json"
+            recovery = dict(commit=CAMPUS, unavailable=[], complete=True, missing={})
+            evidence.write_text(json.dumps(recovery))
+            files = {name: sha(name.encode()) for name in [*ORIGINALS, FOLDER + "settings.json"]}
+            record = dict(commit=CAMPUS, expected=files, complete=True, pending=[])
+            with self.assertRaisesRegex(ValueError, "Unexpected campus manifest"):
+                select_inputs(folder, record, "Chicago")
+            for name in files:
+                write_once(folder / "reference" / name, name.encode())
+            pin = sha(json.dumps(files, sort_keys=True, separators=(",", ":")).encode())
+            with patch("scope.CHECKPOINT", pin):
+                self.assertEqual(select_inputs(folder, record, "Chicago"), (files, {}))
+                self.assertRaises(ValueError, select_inputs, folder, record, "Penn")
+                evidence.write_text(json.dumps(dict(recovery, complete=False, missing={"a": {}})))
+                with self.assertRaisesRegex(ValueError, "Refresh"):
+                    select_inputs(folder, record, "Chicago")
+                evidence.write_text(json.dumps(recovery))
+                for name in files:
+                    file = folder / "reference" / name
+                    file.write_bytes(b"wrong file with correct name")
+                    with self.assertRaisesRegex(ValueError, "Unverified prop"):
+                        select_inputs(folder, record, "Chicago")
+                    file.write_bytes(name.encode())
+
     def test_stale_recovery_does_not_open_scope(self):
         import json
 

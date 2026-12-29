@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
@@ -90,7 +91,12 @@ def assemble(table, sha256):
         check(
             whole.hexdigest() == doc["sha256"] and temp.stat().st_size == doc["size"], "Joined file mismatch"
         )
-        dest.hardlink_to(temp)
+        # Windows rename on the same volume refuses an existing destination, including on exFAT.
+        # On POSIX rename could replace a file created while we were checking the volumes.
+        if os.name == "nt":
+            temp.rename(dest)
+        else:
+            dest.hardlink_to(temp)
     return dest
 
 

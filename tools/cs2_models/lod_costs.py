@@ -13,6 +13,17 @@ HEAD = [
 ]
 
 
+def cost_tags(kind, body, whole):
+    """Flag whole-model counts for inspection without changing the body-only budget verdict."""
+    tags = ["extras"] if whole[2] > 2 * body[2] else []
+    if kind == "building":
+        if whole[1] * 2 >= whole[0]:
+            tags.append("totalMid")
+        if whole[2] > 500:
+            tags.append("totalFar")
+    return tags
+
+
 def breakdown(family):
     """Check exact Blender-exported member names, including asset names that contain underscores."""
     name = family["asset"]

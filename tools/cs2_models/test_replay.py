@@ -38,6 +38,20 @@ class DownloadTests(unittest.TestCase):
         self.assertEqual(self.file.read_bytes(), self.dest.read_bytes())
         self.assertRaises(ValueError, assemble, self.table, self.digest)
 
+    def test_destination_appearing_while_joining_survives(self):
+        from unittest.mock import patch
+
+        get_size = Path.stat
+
+        def add_destination(path, *args, **kwargs):
+            if path.name == "partial.zip" and not self.dest.exists():
+                self.dest.write_bytes(b"unrelated existing copy")
+            return get_size(path, *args, **kwargs)
+
+        with patch.object(Path, "stat", add_destination):
+            self.assertRaises(FileExistsError, assemble, self.table, self.digest)
+        self.assertEqual(self.dest.read_bytes(), b"unrelated existing copy")
+
     def test_absent_or_damaged_volume_leaves_no_output(self):
         p = self.root / (self.file.name + ".002")
         data = p.read_bytes()

@@ -63,7 +63,18 @@ function summary(){
   stats('候选记录',number(models.length),counts.length+' 个仓库 · '+number(totalFBX)+' 个 FBX');
   stats('三档主体三角形总计',number(after),'输入合计 '+number(before));
   stats('主体面数净变化',((after-before)/before*100).toFixed(1).replace('-','−')+'%','按独立文件计算');
-  stats('面数仍超建议的建筑',number(missed)+' / '+buildings.length,'中景或远景任一项超出',missed>0);
+  stats('主体超出建议的建筑',number(missed)+' / '+buildings.length,'只看中景和远景主体',missed>0);
+  for(const key of ['totalMid','totalFar']){
+    const matches=buildings.filter(m=>m.tags.includes(key));
+    const button=$(key);
+    button.querySelector('b').textContent=matches.length+' 组';
+    button.disabled=!matches.length;
+    button.onclick=()=>{
+      for(const k of fields)$(k).value=k==='tag'?key:'';
+      camera='A';prior=false;include=true;
+      filter();select(null);
+    };
+  }
   for(const [p,v] of Object.entries(record.projects)) {
     $('project').append(option(v+' · '+record.counts[p].assets,p));
   }
@@ -80,6 +91,10 @@ function filter(){
     (!project||project===m.p) && (!tag||m.tags.includes(tag)) && (!status||m.status===status)
     && [m.asset,human(m.asset),m.dir,m.type,m.project].some(s=>s.toLowerCase().replace(/[\s_’'.-]/g,'').includes(q))
   );
+  const sortedMid=tag==='totalMid',sortedFar=tag==='totalFar';
+  if(sortedMid)visible.sort((a,b)=>b.all[1]/b.all[0]-a.all[1]/a.all[0]);
+  if(sortedFar)visible.sort((a,b)=>b.all[2]-a.all[2]);
+  $('orderNote').textContent=sortedMid?'中景占比从高到低':sortedFar?'远景面数从高到低':'按记录计数';
   $('matches').textContent=visible.length+' / '+models.length+' 条';
   const list=document.createDocumentFragment();
   const selector=document.createDocumentFragment();
@@ -596,6 +611,9 @@ $('campusLinks').hidden=!record.counts.Chicago;
 summary();
 $('filter').addEventListener('submit',e=>e.preventDefault());
 fields.forEach(k=>$(k).addEventListener(k==='search'?'input':'change',()=>{
+  if(k==='tag'&&['totalMid','totalFar'].includes($('tag').value)){
+    include=true;prior=false;
+  }
   filter();
   select(active?.id,k==='search'?'replace':'push');
 }));

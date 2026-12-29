@@ -333,6 +333,50 @@ def run(folder, screens):
                     page.evaluate("document.documentElement.scrollWidth<=innerWidth"), "Bridge layout " + name
                 )
                 page.locator("button[type=reset]").click()
+            # Use the independent CSV columns, not the tags under test.
+            for tag in ("totalMid", "totalFar"):
+                key = "including_submeshes_"
+                buildings = [r for r in table if r["kind"] == "building"]
+                if tag == "totalMid":
+
+                    def ratio(row):
+                        return int(row[key + "LOD1"]) / int(row[key + "Main"])
+
+                    expected = sorted((r for r in buildings if ratio(r) >= 0.5), key=ratio, reverse=True)
+                else:
+                    expected = sorted(
+                        (r for r in buildings if int(r[key + "LOD2"]) > 500),
+                        key=lambda r: int(r[key + "LOD2"]),
+                        reverse=True,
+                    )
+                ids = [r["project"] + "/" + r["asset"] for r in expected]
+                button = page.locator("#" + tag)
+                require(button.locator("b").text_content() == str(len(ids)) + " 组", tag + " count")
+                require(button.is_enabled() == bool(ids), tag + " button")
+                if ids:
+                    page.locator("#search").fill("not_an_asset")
+                    button.click()
+                    require(
+                        page.locator("#list button").evaluate_all("items=>items.map(b=>b.dataset.id)") == ids
+                        and page.locator("#mobile").input_value() == ids[0]
+                        and page.locator("#tag").input_value() == tag
+                        and page.locator("#include").get_attribute("aria-pressed") == "true"
+                        and page.locator("#costPanel").is_visible()
+                        and page.evaluate("document.documentElement.scrollWidth<=innerWidth"),
+                        tag + " listing",
+                    )
+                    anchored = page.url
+                    page.reload()
+                    require(
+                        page.url == anchored
+                        and page.locator("#mobile").input_value() == ids[0]
+                        and page.locator("#costPanel").is_visible(),
+                        tag + " link",
+                    )
+                    page.locator("button[type=reset]").click()
+                page.locator("#tag").select_option(tag)
+                require(page.locator("#list button").count() == len(ids), tag + " filter")
+                page.locator("button[type=reset]").click()
             for tag in ("budget", "shape", "window", "material", "lot", "extras", "averaging"):
                 page.locator("#tag").select_option(tag)
                 require(

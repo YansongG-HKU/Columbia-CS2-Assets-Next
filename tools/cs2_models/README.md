@@ -56,6 +56,8 @@ python review_bundle.py verify CS2-Campus-Review-20261226.zip REVIEW_SHA256
 
 Git 中的 `payload/changes.zip.partNNN` 按 `payload/index.json` 的顺序重组。芝大使用 4 MiB，哥大首块和宾大前四块复用原有的 16 MiB 内容，后续采用 4 MiB，Next 与连桥用 16 MiB。尾块按实际长度记录。Releases 草稿中的完整项目 ZIP 有自己的卷表，两类文件不能混用。
 
+五仓合包 ZIP 约 2.42 GB，解压后约 2.90 GB。自动下载和解压放在同一磁盘时建议预留 6 GB，手工合并还要保留一套分卷，建议预留 9 GB。尽量使用短路径。Windows 上两个下载工具都在同卷校验后重命名，保留已有文件。在其他系统上选择支持硬链接的目标文件系统，防止在校验期间覆盖新出现的同名文件。
+
 若只有 Git 增量和原始字节，另安装 `zstandard==0.25.0`。输入根目录应包含 `reference/`，Next 等还用 `separated/`。目标路径必须尚不存在。
 
 ```sh
@@ -124,7 +126,7 @@ python variants.py CHICAGO_REPO WORK/Chicago LFS --history HISTORY --campus CAMP
 python archives.py CHICAGO_REPO WORK/Chicago LFS --base CAMPUS --history HISTORY
 ```
 
-Chicago 的来源提交仍缺 `Rosenwald_GeologistMotto` 的主模型、LOD1、LOD2 和 BaseColor。当前 `pack.py` 在此返回 2。只有 `inputs.json`、`recovery.json` 与 [scope.py](scope.py) 固定的提交、成员摘要和四条缺失记录完全一致时，才可在下一阶段使用 `--withhold-rosenwald-prop`。整件隔离，包括已有的 4 张贴图与设置。找到原件后，另建工作目录，用 `pack.py --supplement SOURCE` 核对逐文件哈希并重新评估全量构建。不要删减缺件清单。
+Chicago 的来源提交仍缺 `Rosenwald_GeologistMotto` 的主模型、LOD1、LOD2 和 BaseColor。当前 `pack.py` 在此返回 2。只有 `inputs.json`、`recovery.json` 与 [scope.py](scope.py) 固定的提交、成员摘要和四条缺失记录完全一致时，才可在下一阶段使用 `--withhold-rosenwald-prop`。整件隔离，包括已有的 4 张贴图与设置。找到原件后，另建工作目录，用 `pack.py --supplement SOURCE` 核对逐文件哈希并重新评估全量构建。恢复后使用同一个固定提交和清单，省略隔离参数，要求 `recovery.json` 已完整且无缺项。构建时会复核该件目录内全部九份原件的字节。`RosenwaldWalker` 是另一栋建筑。
 
 已对照芝大的 [wave6 来源](https://github.com/YansongG-HKU/UChicago-Campus-CS2-Assets/tree/699f37093bc78d1172a2c880853b0f6d20cf1a0f/texture-optimization/20261224/wave6)。增量 ZIP 的 `SOURCE-MEMBERS.json` 和 `CANDIDATE-MEMBERS.json` 为这四个文件列出了相同的逐件 SHA-256，增量本身没有这些数据。除原始雕塑包和芝大整合输入包外，如果找到 SHA-256 为 `893bbd1ba3e2203ccabf55dfb8257809bc70e27c3faa9fe4f392f2581296f38d` 的完整优化候选，也可用 `--supplement` 尝试逐项核对。归档摘要仅是线索，仍以实际字节为准。
 

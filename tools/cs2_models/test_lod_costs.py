@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from lod_costs import breakdown, by_member, export
+from lod_costs import breakdown, by_member, cost_tags, export
 from pack import sha
 from review_bundle import input_bytes
 from delivery import MACHINE
@@ -34,6 +34,16 @@ class CountingTests(unittest.TestCase):
             original_body=[1401, 691, 501],
             original_total=[1802, 1092, 1102],
         )
+
+    def test_whole_model_screens_are_not_body_limits(self):
+        body = [1400, 690, 500]
+        self.assertEqual(cost_tags("building", body, [1800, 899, 500]), [])
+        self.assertEqual(cost_tags("building", body, [1800, 900, 500]), ["totalMid"])
+        self.assertEqual(cost_tags("building", body, [1800, 899, 501]), ["totalFar"])
+        self.assertEqual(cost_tags("building", body, [1800, 900, 1000]), ["totalMid", "totalFar"])
+        for kind in ("prop", "bridge"):
+            self.assertEqual(cost_tags(kind, body, [1800, 900, 1001]), ["extras"])
+        self.assertEqual(cost_tags("building", body, [1800, 1090, 1100]), ["extras", "totalMid", "totalFar"])
 
     def test_totals_cross_and_full_keys(self):
         f = self.family
