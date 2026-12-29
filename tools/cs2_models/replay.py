@@ -16,6 +16,16 @@ from zipfile import ZIP_STORED, ZIP_DEFLATED, ZipFile, ZipInfo
 from pack import check_name, check_paths, parse, require, sha
 
 PART_SIZE = 16 * 1024**2
+# Retain already shared, identical prefixes. New bodies use smaller Git blobs
+# so a transport retry never resends the entire compressed archive.
+REUSED_PARTS = {"Chicago": 0, "Columbia": 1, "Penn": 4}
+
+
+def next_size(project, count):
+    prefix = REUSED_PARTS.get(project)
+    return 4 * 1024**2 if prefix is not None and count >= prefix else PART_SIZE
+
+
 LIMIT = 256 * 1024**2
 FORMAT = "cs2-model-checkpoint-1"
 
@@ -131,6 +141,10 @@ def verify_zip(doc, archive):
             if not name.startswith(prefix):
                 require(
                     name == "README.zh-CN.md"
+                    or (
+                        doc["project"] == "Chicago"
+                        and name in {"QA/assembly-options.zip", "QA/assembly-ready.zip"}
+                    )
                     or (name.startswith("QA/") and name.endswith((".md", ".json", ".csv", ".txt", ".tsv"))),
                     "Unexpected file outside project " + name,
                 )
@@ -304,7 +318,7 @@ def write_package(evidence, source, dest):
                 if len(done) % 100 == 0:
                     print("Encoded", len(done), flush=True)
         stream.seek(0)
-        while chunk := stream.read(PART_SIZE):
+        while chunk := stream.read(next_size(data["project"], len(parts))):
             name = f"changes.zip.part{len(parts) + 1:03d}"
             (work / name).write_bytes(chunk)
             parts[name] = sha(chunk)

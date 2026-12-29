@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none';">
+<title>模型检查册 · Cities: Skylines II</title>
+<style>
+:root{--ink:#142c2e;--muted:#4c6466;--accent:#10675d;--light:#e6efeb;--line:#d0dcd8;--warn:#88460c;--paper:#f6f8f6;--view:#edf1f0;--mono:"Cascadia Mono","Consolas",monospace;font:15px/1.58 "Microsoft YaHei UI","PingFang SC","Segoe UI",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,dl,dd{margin:0}
+body{max-width:1580px;margin:auto;padding:0 clamp(16px,3vw,50px) 34px}
+button,input,select{font:inherit;color:inherit;border:1px solid #b7c9c3;border-radius:5px;min-height:40px;padding:6px 10px;background:white}
+button,select,summary{cursor:pointer}
+select:hover,button:hover{background:#f1f6f4}
+:focus-visible{outline:3px solid #ae6300;outline-offset:3px}
+a{color:var(--accent);text-underline-offset:4px}
+a:hover{color:#063b31}
+h1,h2,h3{line-height:1.3}
+header,.toolbar,.top,.switch,nav,.rule,.sectionHeader{display:flex;align-items:center;gap:14px}
+header{padding:29px 0 20px;justify-content:space-between}
+h1{font-size:clamp(23px,2.25vw,32px);font-weight:650;letter-spacing:.015em}
+.eyebrow{display:flex;align-items:center;gap:10px;font:600 12px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.eyebrow:before{content:"";width:26px;height:3px;background:var(--accent)}
+nav{gap:20px;font-size:14px;flex-wrap:wrap}
+header p{margin-top:6px}
+#omitted:not(:empty){background:#fff3de;border-left:3px solid var(--warn);padding:7px 13px;margin-bottom:14px;font-size:14px;color:#733b0c;overflow-wrap:anywhere}
+small,.muted,header p,footer{font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:15px 0 16px}
+.stat{padding:0 clamp(10px,2vw,28px);border-left:1px solid var(--line)}
+.stat:first-child{border:0;padding-left:0}
+.stat span,.stat em{display:block;font-size:13px;color:var(--muted);font-style:normal}
+.stat b{display:block;font-family:"Segoe UI",sans-serif;line-height:1.12;font-weight:600;font-size:clamp(24px,2.5vw,36px);letter-spacing:-.02em;margin:4px 0}
+.stat[data-warn="1"] b,.warn{color:var(--warn)}
+.tool{display:grid;gap:4px;min-width:0}
+.tool span{font-size:13px;color:var(--muted)}
+.toolbar{align-items:end;padding:17px 0}
+.toolbar input,.toolbar select{width:100%}
+.toolbar .tool:nth-child(1){flex:1.5}
+.toolbar .tool:nth-child(2){flex:1}
+.toolbar .tool:nth-child(3){flex:1.3}
+.toolbar .tool:nth-child(4){flex:1}
+.layout{display:grid;grid-template-columns:clamp(250px,24%,335px) minmax(0,1fr);gap:clamp(20px,2vw,34px);align-items:start}
+aside{position:sticky;top:12px;min-width:0}
+.top{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px}
+.top strong{font-size:15px}
+#list{max-height:min(73vh,1040px);min-height:280px;overflow:auto;scrollbar-gutter:stable}
+.asset{display:block;text-align:left;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:12px 12px 12px 13px}
+.asset b{display:block;font-size:14px;line-height:1.4;overflow-wrap:anywhere;font-weight:600}
+.asset .meta{display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--muted);gap:3px}
+.asset[aria-current=true]{background:#e0ede8;box-shadow:inset 4px 0 0 var(--accent)}
+.asset:focus-visible{outline-offset:-3px}
+.status{font-size:12px;font-weight:600}
+.checked{color:var(--accent)}
+.inspect{color:#39576a}
+.review{color:var(--warn)}
+.mobile{display:none}
+article{background:white;border:1px solid var(--line);min-width:0;border-radius:7px;overflow:hidden}
+.head{padding:18px 21px 15px}
+.modelHeading{display:flex;align-items:center;flex-wrap:wrap;gap:9px 16px;justify-content:space-between}
+.modelHeading>div{min-width:0;flex:1 1 285px}
+#orbit{color:white;background:var(--accent);border-radius:5px;padding:9px 15px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+#orbit:hover{background:#104d3d}
+.head h2{font-size:clamp(19px,1.9vw,29px);font-weight:600;overflow-wrap:anywhere;margin-bottom:4px}
+.path{overflow-wrap:anywhere;font:13px/1.55 var(--mono);color:var(--muted)}
+.rule{flex-wrap:wrap;gap:6px 17px;font-size:13px;color:var(--muted);margin-bottom:5px}
+.sectionHeader{justify-content:space-between;flex-wrap:wrap;gap:9px}
+.switch{gap:0}
+.switch button{font-size:13px;min-height:35px;border-radius:0;padding:5px 13px}
+.switch button:first-child{border-radius:5px 0 0 5px}
+.switch button:last-child{border-radius:0 5px 5px 0;border-left:none}
+.switch button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+#views,.combo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#cbd9d5}
+.fig{display:block;padding:0;position:relative;min-width:0;border:0;border-radius:0;background:var(--view);color:var(--ink);width:100%;line-height:1.35;cursor:zoom-in}
+.fig img{display:block;width:100%;height:auto;aspect-ratio:1;background:var(--view);object-fit:contain}
+.fig:focus-visible{outline-offset:-4px}
+.fig span{display:flex;align-items:center;justify-content:space-between;gap:3px;padding:10px 13px;background:#f3f7f5;flex-wrap:wrap;font-size:13px}
+.fig span b{font-weight:600}
+.fig span em{font-style:normal;font-size:12px;color:var(--muted)}
+.fig:hover span{background:#dfebe7}
+.fig i{display:grid;place-content:center;aspect-ratio:1;font-size:13px;color:var(--warn);padding:8px}
+.body{padding:12px 21px 22px}
+.legend{font-size:12px;color:var(--muted);margin-bottom:21px}
+.legend i{display:inline-block;width:9px;height:9px;background:#377690;margin:0 4px 0 7px}
+.legend i.glass{background:#77bac2}
+h3{font-size:16px;font-weight:650}
+table{width:100%;border-collapse:collapse;margin:10px 0 7px;table-layout:fixed;text-align:right}
+td,th{padding:9px 6px;font-size:14px;border-bottom:1px solid var(--line);line-height:1.4;overflow-wrap:anywhere}
+th{font-weight:500;color:var(--muted);font-size:13px}
+td:first-child,th:first-child{text-align:left;padding-left:0;width:19%}
+td:last-child,th:last-child{width:24%;padding-right:0}
+td strong{font-weight:650;color:var(--accent)}
+#caption{font-size:13px}
+#costPanel{margin-top:16px;font-size:13px}
+#costPanel h3{font-size:14px}
+#costPanel :is(th,td){font-size:13px;padding:4px 2px}
+#costPanel thead th{vertical-align:bottom}
+#costPanel tbody th{white-space:nowrap}
+.costBar{display:flex;height:8px;margin:6px 1px 2px 9px;overflow:hidden;border-radius:2px}
+.costKey{display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:1px}
+#costPanel .part0{background:#10675d}
+#costPanel .part1{background:#377690}
+#costPanel .part2{background:#77bac2}
+#costPanel .part3{background:#9aab4f}
+#costPanel .part4{background:#8b72a7}
+@media(max-width:460px){#costPanel :is(th,td){font-size:11px;padding:4px 1px}.costKey{width:6px;height:7px;margin-right:3px}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border-top:1px solid var(--line);margin-top:19px;padding-top:18px}
+ul{margin:8px 0 0;padding-left:19px;font-size:13px;line-height:1.7}
+li{margin-bottom:5px;overflow-wrap:anywhere}
+#actions li::marker{color:var(--accent)}
+details{margin-top:19px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+details p{margin-top:9px;overflow-wrap:anywhere}
+summary{font-weight:600;color:var(--ink)}
+footer{margin-top:24px;padding-top:14px;border-top:1px solid var(--line)}
+footer p+p{margin-top:6px}
+.empty{padding:50px 16px;text-align:center}
+.empty p{margin:12px 0}
+#alert{font-size:14px;color:var(--warn);padding:0 0 11px}
+#alert:empty{display:none}
+dialog{padding:16px;max-width:min(680px,96vw);max-height:96vh;border:1px solid var(--line);border-radius:8px}
+dialog::backdrop{background:#1025219e}
+dialog img{display:block;width:min(570px,82vw,70vh);height:auto;aspect-ratio:1;margin-top:12px}
+[hidden]{display:none!important}
+@media(max-width:940px){
+.layout{grid-template-columns:minmax(0,1fr)}.mobile{display:grid;grid-template-columns:minmax(0,1fr)}.mobile select{width:100%;min-width:0;text-overflow:ellipsis}#list{display:none}aside{position:static}
+aside .top{border-bottom:0;padding-bottom:5px}.toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.toolbar>button{grid-column:2;justify-self:end;min-height:34px}
+.layout{gap:13px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 0}.stat:nth-child(odd){padding-left:0;border:0}
+header{align-items:flex-start;flex-direction:column;gap:12px}nav{gap:14px}
+}
+@media(max-width:580px){
+:root{font-size:14px}body{padding:0 12px 26px}header{padding:18px 0 13px}header p{font-size:12px}
+.stat span,.stat em{font-size:12px}.stat b{overflow-wrap:anywhere}.stat b{font-size:24px}.stats{padding:12px 0}.stat{padding-right:0}
+.tool span{font-size:12px}input,select,button{font-size:14px;min-height:42px;padding:6px 7px}
+.toolbar{padding:13px 0 8px}.head,.body{padding:13px}.head h2{font-size:20px}.grid{grid-template-columns:1fr}
+.fig span{justify-content:start;font-size:11px;padding:8px 6px;gap:2px}.fig span em{font-size:11px}
+td,th{font-size:12px;padding:8px 2px}td:first-child,th:first-child{width:18%}.switch button{min-height:36px;padding:6px 12px}
+#caption{font-size:12px}.legend{margin-bottom:16px}.rule{font-size:12px;gap:3px 9px}.path{font-size:12px}
+}
+@media print{body{padding:0;background:white}.toolbar,aside,.switch,nav,dialog{display:none}.layout{display:block}article{border:0}header{padding:0 0 10px}.grid{break-inside:avoid}}
+.assembly h3{margin:14px 0 4px;color:var(--ink)}
+.assembly+.assembly{border-top:1px solid var(--line);margin-top:16px}
+.combo{margin-top:12px}
+.plotBox{display:grid;gap:18px;grid-template-columns:minmax(0,1.5fr) minmax(180px,1fr);align-items:center;margin-top:10px}
+#siteSize{font:600 17px/1.5 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+#siteModes{margin-top:10px;flex-wrap:wrap;border:none;gap:4px;background:none}
+#siteModes button{border-radius:4px;padding:6px 10px}
+#siteDiagram{border:1px solid var(--line);background:#f4f7f5;border-radius:6px}
+#siteDiagram svg{display:block;width:100%;height:324px;cursor:crosshair}
+#siteDiagram svg *{vector-effect:non-scaling-stroke}
+#siteDiagram .parcel{fill:white}
+#siteDiagram .tile{stroke:#c5d6cd;stroke-width:.8}
+#siteDiagram .roof{fill:#466166;fill-opacity:.86;stroke:#2c494d;stroke-width:1.1;stroke-linejoin:round}
+#siteDiagram .boundary{fill:none;stroke:#10675d;stroke-width:1.6}
+#siteDiagram .outside{stroke:#b44f23;stroke-dasharray:5 3}#siteDiagram .overrun{stroke:#c24e18;stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#siteDiagram .beds,#siteDiagram .grass{fill:#a0d59b;stroke:#3e8149;stroke-width:1.1}
+#siteDiagram .grass{stroke-dasharray:4 3;fill-opacity:.5}
+#siteDiagram .pivot{stroke:#cf4820;stroke-width:2.6}
+#siteDiagram .marker{fill:#f49c37;stroke:#714012;stroke-width:1.2}
+#siteDiagram .picked{fill:#0953bb;stroke:white;stroke-width:2}
+#siteRead{min-height:21px;color:var(--accent);font-variant-numeric:tabular-nums}
+#siteInfo a{overflow-wrap:anywhere}
+.dependencies{padding:8px 12px;margin:8px 0 12px;border-left:3px solid #ba793d;background:#f9f5eb}
+.dependencies summary{color:#7c491c;font-size:14px}
+.dependencies ul{padding-left:16px}
+.dependencies li+li{margin-top:5px}
+.dependencies a{overflow-wrap:anywhere}
+@media(max-width:720px){.plotBox{grid-template-columns:1fr;gap:5px}#siteDiagram svg{height:252px}}
+#comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+#comparison figure{margin:0;min-width:0}
+#comparison img{display:block;width:100%;height:auto;max-width:256px;margin:0 auto;image-rendering:pixelated}
+#comparison b{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+#comparison figcaption{display:grid;gap:2px;margin-top:6px;text-align:center;overflow-wrap:anywhere}
+.outline-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0;color:var(--ink)}
+.outline-key span:before{content:"";display:inline-block;width:10px;height:10px;background:#1a5149;margin-right:5px}
+.outline-key span:nth-child(2):before{background:#2e66b7}
+.outline-key span:nth-child(3):before{background:#c6551e}
+@media(min-width:1260px){#comparison{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:460px){#comparison{gap:14px 8px}#comparison b,#comparison figcaption{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<div><div class="eyebrow">Cities: Skylines II · 2026.12</div><h1>模型检查册</h1><p>逐项对照三档模型与修复记录。全部候选仍需在游戏编辑器中验收。</p></div>
+<nav aria-label="导出"><a href="models.csv" download>模型清单 CSV</a><a href="checks.csv" download>逐文件校验 CSV</a></nav>
+</header>
+<div id="omitted"></div>
+<section class="stats" aria-label="全部项目汇总" id="stats"></section>
+<form class="toolbar" id="filter" role="search">
+<label class="tool"><span>搜索名称或目录</span><input id="search" type="search" maxlength="120" autocomplete="off" placeholder="例如 Chapel"></label>
+<label class="tool"><span>仓库</span><select id="project"><option value="">全部仓库</option></select></label>
+<label class="tool"><span>检查项</span><select id="tag">
+<option value="">全部检查项</option><option value="budget">建筑主体超出建议</option><option value="extras">远景子网格多于主体</option><option value="averaging">顶点平均法线风险</option><option value="window">窗面与房间映射</option><option value="material">材质与法线</option><option value="shape">轮廓变化</option><option value="lot">地块与地基</option><option value="site">草地、道具与光源坐标</option>
+</select></label>
+<label class="tool"><span>状态</span><select id="status"><option value="">全部状态</option><option value="review">需修订</option><option value="inspect">需目检</option><option value="checked">离线已核</option></select></label>
+<button type="reset">重置</button>
+</form>
+<p id="alert" role="status"></p>
+<main class="layout">
+<aside aria-label="检索结果">
+<div class="top"><strong id="matches" aria-live="polite"></strong><small>按记录计数</small></div>
+<div id="list"></div>
+<label class="mobile tool"><span>选择模型</span><select id="mobile"></select></label>
+</aside>
+<article id="detail">
+<div class="head">
+<div class="sectionHeader"><div class="rule" id="summary"></div>
+<div class="switch" role="group" aria-label="模型版本"><button id="revised">候选</button><button id="prior">原始输入</button></div>
+<div class="switch" role="group" aria-label="预览视角"><button id="ca">视角 A</button><button id="cb">视角 B</button></div></div>
+<div class="modelHeading">
+<div><h2 id="title"></h2><div class="path" id="name"></div></div>
+<a id="orbit" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M10 1 18 5.6V14.4L10 19 2 14.4V5.6ZM2 5.6 10 10 18 5.6M10 10V19"/></svg>三维复核</a>
+</div>
+</div>
+<div id="views" aria-label="三档模型投影"></div>
+<div class="body">
+<p class="legend">切换原始输入与候选可对比修复前后，点图放大。<i></i>原生窗 <i class="glass"></i>玻璃。投影只用基础色和简化光照，未模拟游戏材质。</p>
+<div class="sectionHeader"><h3>三角形数量</h3><div class="switch" role="group" aria-label="计数范围"><button id="bodyOnly">仅主体</button><button id="include">含子网格</button></div></div>
+<table><thead><tr><th scope="col">距离</th><th scope="col">输入</th><th scope="col">候选</th><th scope="col">变化</th><th scope="col">参考目标</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="caption" class="muted"></p>
+<section id="costPanel" aria-labelledby="costTitle" hidden>
+<div class="sectionHeader"><h3 id="costTitle"></h3><a href="lod-costs.csv" download>构成 CSV</a></div>
+<table aria-label="按预览版本列出各构件三档三角形数量"><thead id="costHead"></thead><tbody id="costRows"></tbody></table>
+<p id="costNote" class="muted"></p>
+</section>
+<div class="grid"><section><h3 id="next"></h3><ul id="remarks"></ul></section><section><h3>已做的调整</h3><ul id="actions"></ul></section></div>
+<details id="site" hidden>
+<summary id="siteTitle">地块与摆放参考</summary>
+<div id="siteVisual" hidden>
+<div class="switch" id="siteModes" role="group" aria-label="地块范围">
+<button id="siteNamed" value="named">名称标注</button><button value="centered">按原点居中</button><button value="shifted">允许平移</button>
+</div>
+<div class="plotBox"><div id="siteDiagram"></div><div><div id="siteSize"></div>
+<p id="siteCenter"></p><p id="siteLegend"></p><p id="siteRead" aria-live="polite"></p></div></div></div>
+<div id="siteInfo"></div>
+</details>
+<details id="assemblies" hidden><summary id="ensembleTitle">组合预览</summary><p>组合图使用候选模型，视角与上方按钮同步。<a id="groupTable" href="placements.csv" download>下载各栋坐标</a></p><div id="ensemble"></div></details>
+<details id="outlines" hidden>
+<summary>近景对照 · 轮廓差异与观察角度</summary>
+<p>修订候选在 24 个方向分别与近景比较。每格展示交并比最低的方向，数值越高，轮廓越接近。整件包括窗面、玻璃等子网格。<a href="contours.csv" download>下载测量表</a></p>
+<div class="outline-key"><span>两档共有</span><span>仅近景</span><span>仅中景或远景</span></div>
+<div id="comparison"></div>
+<p>蓝色和橙色按屏幕像素统计。不同格可能取自不同角度。打开三维视图后，可在同一角度切换近景对照。</p>
+</details>
+<details><summary>表面重叠、窗面、UV 与轮廓测量</summary><div id="geometryChecks"></div></details>
+<details open><summary>文件与导入位置</summary><div id="files"></div></details>
+</div>
+</article>
+<article id="empty" class="empty" hidden><h2>没有匹配的模型</h2><p>可清除筛选条件，重新从全部仓库查找。</p><button id="reset2">清除筛选</button></article>
+</main>
+<footer>
+<p>近景为主模型，中景为 LOD1，远景为 LOD2。建筑优化建议只用于主体，原生窗、玻璃和其他子网格另计。天桥与道具保留各自的检查口径。</p>
+<p>“需修订”表示仍有静态检查项未达到目标。“需目检”表示存在需要人工判断的提示。“离线已核”表示本轮静态检查未见异常。三类均未进行游戏内验收。</p>
+<p>每个仓库独立计数。不同仓库中的同名模型可能描绘同一建筑。请保留整个项目根目录，跨文件夹共用的贴图依赖原有相对路径。</p>
+<p><a href="editor-trials.csv" download>Editor 验收表 CSV</a><span id="precisionLinks" hidden>　<a href="precision.csv" download>单精度与切线 CSV</a>　<a href="normals.csv" download>角点法线 CSV</a>　<a href="point-averaging.csv" download>顶点平均风险 CSV</a></span>　<a href="lots.csv" download>地块 CSV</a>　<a href="windows.csv" download>窗面测量 CSV</a>　<a href="surfaces.csv" download>玻璃、草地与水面 CSV</a><span id="finishLinks" hidden>　<a href="finishes.csv" download>主体重叠检查 CSV</a>　<a href="perspectives.csv" download>补充视角 CSV</a></span><span id="campusLinks" hidden>　<a href="placements.csv" download>校园坐标 CSV</a>　<a href="placement-studies.csv" download>场景版本 CSV</a>　<a href="assembly-residuals.csv" download>组合偏差坐标 CSV</a>　<a href="assembly-joins.csv" download>拼装接缝 CSV</a></span></p>
+<p id="siteLinks" hidden><a href="site-surfaces.csv" download>草地顶点 CSV</a>　<a href="site-props.csv" download>道具位置 CSV</a>　<a href="light-anchors.csv" download>灯光锚点 CSV</a></p>
+</footer>
+<dialog id="zoom"><div class="sectionHeader"><strong id="zoomName"></strong><button id="close">关闭</button></div><img id="big" alt=""></dialog>
+<script id="data" type="application/json">__MODEL_DATA__</script>
+<script src="report-inline-source.js"></script>
+</body>
+</html>

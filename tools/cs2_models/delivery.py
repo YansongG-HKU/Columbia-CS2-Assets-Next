@@ -34,6 +34,16 @@ def metadata(quality):
     doc = load("payload/index.json")
     validate(doc)
     check = load("validation.json")
+    from window_cull import verify_delivery
+
+    from oculus import verify_delivery as verify_oculus
+
+    verify_delivery(doc, check.get("culled_windows", {}))
+    verify_oculus(doc, check.get("chapel_oculus", {}))
+    if "equal_depth_hits" in check:
+        from backing_evidence import verify_events
+
+        verify_events(check["equal_depth_hits"], doc)
     src = load("source-ledger.json")
     for key in ("revision", "project"):
         require(src[key] == doc[key] == check[key], "Wrong project or revision")
@@ -58,6 +68,30 @@ def metadata(quality):
         "surfaces.csv",
         "finishes.csv",
     ]
+    if "lot_edges" in check:
+        rows.append("lot-edges.csv")
+        require(
+            check["lot_edges"]["table_sha256"]
+            == sha(portable(quality / "lot-edges.csv").replace(b"\r\n", b"\n")),
+            "Different lot edges",
+        )
+    from normal_table import required as needs_normals
+
+    require(not needs_normals(doc) or "normals" in check, "Missing corner validation")
+    if "normals" in check:
+        require("precision" in check, "Missing precision study")
+        rows.append("normals.csv")
+    if "precision" in check:
+        rows.append("precision.csv")
+    if "perspectives" in check:
+        study = check["perspectives"]
+        require(
+            study["table_sha256"] == sha(portable(quality / "perspectives.csv").replace(b"\r\n", b"\n"))
+            and study["standalone_after"] == study["within_member_after"] == 0
+            and study["max_delta_m"] <= 0.001,
+            "Unverified perspective checks",
+        )
+        rows.append("perspectives.csv")
     if doc["project"] == "Skybridge":
         rows += ["LOD-ledger.tsv", "assembly-placement.json", "attachments.csv"]
         for name, key in [
@@ -66,11 +100,46 @@ def metadata(quality):
         ]:
             require(sha((quality / name).read_bytes()) == check["assemblies"][key], "Bridge assembly drift")
     if doc["project"] == "Chicago":
-        rows.append("assembly-residuals.csv")
+        rows.extend(
+            ["assembly-residuals.csv", "assembly-joins.json", "assembly-joins.csv", "assembly-poses.csv"]
+        )
     credits = quality / "CREDITS.md"
     if doc["project"] == "Columbia" or credits.is_file():
         rows.append("CREDITS.md")
     notes = {"QA/" + name: portable(quality / name).replace(b"\r\n", b"\n") for name in rows}
+    if doc["project"] == "Chicago":
+        from assembly_option import ZIP, changes, read_changes
+
+        proof = check["joints"]
+        data = portable(quality / ZIP)
+        report = notes["QA/assembly-joins.json"]
+        require(
+            sha(data) == proof["overlay_sha256"]
+            and sha(report) == proof["report_sha256"]
+            and sha(notes["QA/assembly-joins.csv"]) == proof["csv_sha256"],
+            "Changed assembly package",
+        )
+        require(sha(notes["QA/assembly-poses.csv"]) == proof["poses_sha256"], "Changed placements")
+        expected = changes(parse(report), doc)
+        require(len(expected) == proof["bodies"] and proof["conflict_after"] == 0, "Overlay scope mismatch")
+        read_changes(data, expected)
+        notes["QA/" + ZIP] = data
+    if "precision" in check:
+        from precision_table import precision_summary
+
+        assembly = parse(notes["QA/assembly-joins.json"]) if doc["project"] == "Chicago" else None
+        require(
+            precision_summary(notes["QA/precision.csv"], doc, assembly) == check["precision"],
+            "Precision table does not match validated files",
+        )
+        if "normals" in check:
+            from normal_table import summary as normal_summary
+
+            require(
+                normal_summary(notes["QA/normals.csv"], doc, assembly, notes["QA/precision.csv"])
+                == check["normals"],
+                "Normal validation mismatch",
+            )
     notes["QA/index.json"] = portable(quality / "payload/index.json")
     notes["README.zh-CN.md"] = portable(quality / "README.md").replace(b"\r\n", b"\n")
     check_paths(notes)
@@ -81,6 +150,17 @@ def check_archive(quality, archive):
     doc, notes = metadata(quality)
     count = verify_zip(doc, archive)
     with ZipFile(archive) as z:
+        if doc["project"] == "Chicago":
+            from assembly_option import READY_ZIP, check_ready
+
+            name = "QA/" + READY_ZIP
+            notes[name] = z.read(name)
+            book = parse(notes["QA/assembly-joins.json"])
+            count_ready = check_ready(doc, book, notes[name])
+            require(
+                count_ready == parse(notes["QA/validation.json"])["joints"]["ready_files"],
+                "Different option count",
+            )
         require(
             {n for n in z.namelist() if not n.startswith("Ready/")} == set(notes),
             "Unexpected or missing documentation",
@@ -107,9 +187,14 @@ def build(quality, archive, ready):
                 entry = ZipInfo(name, (2026, 12, 26, 0, 0, 0))
                 entry.create_system = 3
                 entry.external_attr = 0o100644 << 16
-                method = ZIP_STORED if name.endswith(".png") else ZIP_DEFLATED
+                method = ZIP_STORED if name.endswith((".png", ".zip")) else ZIP_DEFLATED
                 out.writestr(entry, data, compress_type=method, compresslevel=6)
 
+            if doc["project"] == "Chicago":
+                from assembly_option import ZIP, READY_ZIP, ready_zip
+
+                book = parse(notes["QA/assembly-joins.json"])
+                notes["QA/" + READY_ZIP] = ready_zip(doc, book, notes["QA/" + ZIP], ready)
             for name, raw in sorted(notes.items()):
                 add(name, raw)
             for name in sorted(doc["files"]):

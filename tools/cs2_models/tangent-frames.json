@@ -1,0 +1,80 @@
+{
+  "BlaineHall_LOD1": {
+    "after": "929fe91473543493b12969af39dec027b49b89e3e0eb8e67b3d7c7f515bde8ef",
+    "before": "8b2c7a732d8a24ef4cab00f1fb0cc6cc8509435bdb8470d30555ca91a75894bc",
+    "corners": 20,
+    "faces": 20
+  },
+  "JonesLaboratory_LOD2": {
+    "after": "3de39c1feb959154f4a22820fb33b6331cf3bee44adadf38b4e5d03903bfe508",
+    "before": "becf1c96e27862f5f10c2b9e3ad1c50ef95a256cff9fa7541113aab1566fb323",
+    "corners": 7,
+    "faces": 6
+  },
+  "MansuetoLibrary": {
+    "after": "ee1f512c48eae6a9b886d25da6688f0444d6cdcc3fa10acd39e34e5ee86587cb",
+    "before": "85f2ec1359ac8fe53c9d03fb58692a973260bde31db089bde567e1b89f9171e9",
+    "corners": 4,
+    "faces": 2
+  },
+  "NA_CollegeHall_BoyleBenjaminFranklin_LOD2": {
+    "after": "1660605adfe4336efeff706b875151f87b098fbb704ea3c9bc30edba19b5348a",
+    "before": "987d107706f75db59132a6683ee116856123aa3496cee7bc7eb103adbc23f3be",
+    "corners": 1,
+    "faces": 1
+  },
+  "NA_CollegeHall_CharlesLennig": {
+    "after": "d95e9fff7e118d229c66fe0361e8f560b062a690dca1fe7926774188a7900e9d",
+    "before": "2269a3a6d8c48df50a1f6091098a87f8c9ad398bb9b0e92832871896c46dd036",
+    "corners": 1,
+    "faces": 1
+  },
+  "RGGWest_LOD2": {
+    "after": "020dbd6c28f1fd39820653b61fcdfb68de60a5847512f654934e76d9fc378a4d",
+    "before": "d459c58fcdc033fff9ad57da55080ddef3ee3b81813c3bf5af6e7947a35a9f4a",
+    "corners": 1,
+    "faces": 1
+  },
+  "RobieHouse_LOD2": {
+    "after": "ae58a201f3f18fb8b45347a5648c59354868cc8107457f864b525be58584a854",
+    "before": "8753f5ddbeaa1d367a1883ad71a45cc1f6ad2821554427b553c039e7f6ec43ca",
+    "corners": 3,
+    "faces": 3
+  },
+  "SaiehHall_LOD2": {
+    "after": "a68c6539c9014cc019c0d2ef0632de97de1972c72edf3600b39e82c461dca667",
+    "before": "0c2fb3f2889085b5ad938959f36ea855f3ab404e49d530709bb73c7feef8d4e5",
+    "corners": 1,
+    "faces": 1
+  },
+  "SaiehNorthPavilion": {
+    "after": "728438e254a090d1085b3f374decafedc8d71e430363fc385b8977c4967fbc6f",
+    "before": "c086e3678220252e7269965aaaf680b22b9afd8c008c51e65e5d684d55763443",
+    "corners": 1,
+    "faces": 1
+  },
+  "SaiehNorthPavilion_LOD1": {
+    "after": "9601ed40c1c73925af967dabca6d2ee3a3d1c9db58f7053c0683ff295a53bbc0",
+    "before": "df692b078d0ae4b9c1569acee870d97afec1930a1e862aedacd5b57bf7a468e8",
+    "corners": 1,
+    "faces": 1
+  },
+  "StuartHall": {
+    "after": "9d1bb88c9e75f4fffcb6ac06b6147662f93e7f0cdb7f10d80c891c2777bf4f30",
+    "before": "b061977d98bb7fd401ffa9750de609a624dc9b9568a5faa5383dae11fc3ae403",
+    "corners": 2,
+    "faces": 2
+  },
+  "StuartHall_LOD1": {
+    "after": "f48863499ed4ec2530bc3330729e1a922b91e0b464e92fc7e6fe903102021858",
+    "before": "ecf155924a63b040c77d6cbaea9d26462a8a5013969ce6875332e139dee5dc9b",
+    "corners": 4,
+    "faces": 4
+  },
+  "SunnyGymnasium_LOD2": {
+    "after": "86e587d8c8c742da93862d9301821f596982523f2514a78b8f5f7496098156e8",
+    "before": "a8b3f4c1e74f137428c1e8584d9ffe4ae1ca7cd47f7fa257e14c2a3652a106b0",
+    "corners": 57,
+    "faces": 55
+  }
+}

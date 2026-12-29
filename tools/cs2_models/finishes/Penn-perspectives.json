@@ -1,0 +1,302 @@
+{
+ "baseline": "97ab4274ad9764e05ddca51deada0e6493c885d241ca8b2191bb3ac81870bdee",
+ "format": "cs2-perspectives-1",
+ "models": {
+  "NA_AnnenbergCenterTrial_10x9": [
+   {
+    "after": "da850c3c1be01f8f471f13df45d7dab98c03004217953eb27b09bbb19990b543",
+    "before": "7e3adb3c24095af17a4de87f8912f474263af39d23e40977fba6f199755d4b54",
+    "cuts": [
+     [
+      [
+       179,
+       14224
+      ],
+      [
+       265,
+       14309
+      ]
+     ]
+    ],
+    "hidden": [],
+    "stabilize_uv": true,
+    "stem": "NA_AnnenbergCenterTrial_10x9",
+    "trim_fragments": true
+   }
+  ],
+  "NA_AnnenbergCenterTrial_10x9_LOD1": [
+   {
+    "after": "94c8d309171a56493c9e45ec5586134eb261e445e1802be6684abca8f78f1c65",
+    "before": "6e6405dd4a78badd63da78e3a11a3a9387dfc6e50b1c75dff116234ceabff264",
+    "cuts": [
+     [
+      [
+       120,
+       7014
+      ],
+      [
+       143,
+       7037
+      ]
+     ]
+    ],
+    "hidden": [],
+    "stabilize_uv": true,
+    "stem": "NA_AnnenbergCenterTrial_10x9_LOD1",
+    "trim_fragments": true
+   }
+  ],
+  "NA_AnnenbergCenterTrial_10x9_LOD2": [
+   {
+    "after": "188dc60ae3a71277a907587e433fcd967806afe0348dcbca548db186dc0b6ee7",
+    "before": "d9da473932c00b713158fc3a1993518c4cd1192de34600549024aa9c66950b62",
+    "cuts": [
+     [
+      [
+       436,
+       437
+      ],
+      [
+       196,
+       200,
+       201
+      ]
+     ]
+    ],
+    "hidden": [],
+    "quantized_affine": true,
+    "stabilize_uv": true,
+    "stem": "NA_AnnenbergCenterTrial_10x9_LOD2",
+    "trim_fragments": true
+   }
+  ],
+  "NA_HoustonHall_11x5": [
+   {
+    "after": "c848a23bf5c2d833da05952c7dc826b6ecbd017178e0455ca905e446ddefcfbc",
+    "before": "a0c7f9134bf94cf5dd0065210f4ecdbd8728479428d58f8c3b0be7b1632b2ab4",
+    "cuts": [
+     [
+      [
+       73,
+       6998
+      ],
+      [
+       5,
+       6936
+      ]
+     ],
+     [
+      [
+       124,
+       7045
+      ],
+      [
+       6948
+      ]
+     ]
+    ],
+    "hidden": [],
+    "stabilize_uv": true,
+    "stem": "NA_HoustonHall_11x5",
+    "trim_fragments": true
+   }
+  ],
+  "NA_HoustonHall_11x5_LOD1": [
+   {
+    "after": "3341862c2455d3039291f8c5c59271dfa3d532667648968babaff0458f89c7ce",
+    "before": "9ad31ff118db9235445a2347f5ffa3a726b09395f2d41979aa7e4d84fb1189f2",
+    "cuts": [
+     [
+      [
+       5
+      ],
+      [
+       3520
+      ]
+     ],
+     [
+      [
+       3458
+      ],
+      [
+       3520
+      ]
+     ],
+     [
+      [
+       124,
+       3567
+      ],
+      [
+       3470
+      ]
+     ],
+     [
+      [
+       118
+      ],
+      [
+       3457,
+       3555,
+       112
+      ]
+     ]
+    ],
+    "hidden": [],
+    "stabilize_uv": true,
+    "stem": "NA_HoustonHall_11x5_LOD1",
+    "trim_fragments": true
+   }
+  ],
+  "NA_PennMuseum_21x15_LOD2": [
+   {
+    "after": "55b1dbff7f1e2a92d3e340f919140ae1bed7173b7e10fe336ca71078c3832a96",
+    "before": "adeaa88c036a0b7253c251bdaeb71a969807328d0efb7ac3c1c2060344a19002",
+    "cuts": [
+     [
+      [
+       13,
+       62
+      ],
+      [
+       326
+      ]
+     ]
+    ],
+    "edge_strip": true,
+    "hidden": [],
+    "stem": "NA_PennMuseum_21x15_LOD2"
+   }
+  ],
+  "NA_QuadMemorialTowerTrial_3x3": [
+   {
+    "after": "f335e1844cf139fdc4d5369aa17a5abd688168d1a75b5f900b892442b4b7070a",
+    "before": "ca099c9154574740715211ae2d0dc410aa5b694232664005d9f4c1e954100adb",
+    "cuts": [
+     [
+      [
+       3726,
+       10009
+      ],
+      [
+       4748
+      ]
+     ]
+    ],
+    "hidden": [],
+    "stabilize_uv": true,
+    "stem": "NA_QuadMemorialTowerTrial_3x3",
+    "trim_fragments": true
+   }
+  ],
+  "NA_QuadMemorialTowerTrial_3x3_LOD1": [
+   {
+    "after": "34662c3d4665dbb0bbd7ac35a5ac91ff571932aa153bbaf9a275db2459371c34",
+    "before": "158730797c18c247bb699221437cfb1fde909283af52769bcfb2d5757a74c6d8",
+    "cuts": [
+     [
+      [
+       1788,
+       4877
+      ],
+      [
+       2326
+      ]
+     ]
+    ],
+    "hidden": [],
+    "stabilize_uv": true,
+    "stem": "NA_QuadMemorialTowerTrial_3x3_LOD1",
+    "trim_fragments": true
+   }
+  ],
+  "NA_SteinbergDietrich_16x10": [
+   {
+    "after": "ad89172bfe6cf0fa4356ee30aed761081496ef30dd084e3dd6bb7908e7e75130",
+    "before": "b394cfb42ccc52408ed7897a1129be81bed3404f48b6dcf91672de869b32884d",
+    "cuts": [
+     [
+      [
+       24040,
+       24042
+      ],
+      [
+       24025
+      ]
+     ]
+    ],
+    "hidden": [],
+    "stabilize_uv": true,
+    "stem": "NA_SteinbergDietrich_16x10",
+    "trim_fragments": true
+   }
+  ],
+  "NA_SteinbergDietrich_16x10_LOD1": [
+   {
+    "after": "7337012f34d06752de0418aeab2f98080e75697c2f0bc2cd874defe0d3d6f61b",
+    "before": "04dd4b69639e3f24b25215963b479f6db8f40c2b6996b37b8a6fe114ea6681a4",
+    "cuts": [
+     [
+      [
+       12016,
+       12018
+      ],
+      [
+       12001
+      ]
+     ]
+    ],
+    "hidden": [],
+    "stabilize_uv": true,
+    "stem": "NA_SteinbergDietrich_16x10_LOD1",
+    "trim_fragments": true
+   }
+  ],
+  "NA_VanPeltLibrary_18x6": [
+   {
+    "after": "1651a24aa3a8729fbd5e4300c1e4275a6429432a4151c184cafb5f10971619e2",
+    "before": "493081e158fdfc6177a1a1d160058fc7002a18bac7cf6b8c309133ca1ad1652f",
+    "cuts": [
+     [
+      [
+       98744,
+       98747
+      ],
+      [
+       9009,
+       57796
+      ]
+     ]
+    ],
+    "hidden": [],
+    "stabilize_uv": true,
+    "stem": "NA_VanPeltLibrary_18x6",
+    "trim_fragments": true
+   }
+  ],
+  "NA_VanPeltLibrary_18x6_LOD1": [
+   {
+    "after": "a4914bade027b05027353595d46a6c008279900fcb86680dfc907ac06bfaf3db",
+    "before": "b3db4f30e90728e04cd1192985ae4cfb469f086fd772ceabd684a94504f17577",
+    "cuts": [
+     [
+      [
+       49163,
+       49166
+      ],
+      [
+       4986,
+       29117
+      ]
+     ]
+    ],
+    "hidden": [],
+    "stabilize_uv": true,
+    "stem": "NA_VanPeltLibrary_18x6_LOD1",
+    "trim_fragments": true
+   }
+  ]
+ },
+ "project": "Penn",
+ "revision": "2b4d7993b8e481ac3984e2cf23857b9e95e8d138"
+}
