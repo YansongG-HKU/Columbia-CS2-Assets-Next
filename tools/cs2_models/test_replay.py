@@ -1,0 +1,172 @@
+"""Small offline regressions for hash-bound, non-overwriting reconstruction."""
+
+import io
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from zipfile import ZipFile, ZipInfo
+
+from pack import check_paths, parse, sha
+from replay import encode, decode, FORMAT, restore, safe, verify, validate, verify_zip
+
+
+class PackageTests(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.source = self.root / "sources"
+        self.dest = self.root / "result"
+        self.package = self.root / "checkpoint"
+        self.package.mkdir()
+        before = bytes(range(256)) * 90
+        original = self.source / "separated" / "a" / "a.fbx"
+        original.parent.mkdir(parents=True)
+        original.write_bytes(before)
+        dest = before[:601] + b"change" + before[607:]
+        self.patch, uses = encode(before, dest)
+        self.assertTrue(uses)
+        self.assertEqual(decode(before, self.patch, len(dest), sha(dest)), dest)
+        settings = b'{"sharedAssets":{}}'
+        p2, uses = encode(b"", settings)
+        self.assertFalse(uses)
+        self.payloads = [self.patch, p2]
+        base = dict(base="separated/a/a.fbx", base_sha256=sha(before))
+        self.rows = {
+            "a/a.fbx": dict(sha256=sha(dest), size=len(dest), patch=sha(self.patch), **base),
+            "b/a.fbx": dict(sha256=sha(before), size=len(before), **base),
+            "a/settings.json": dict(sha256=sha(settings), size=len(settings), patch=sha(p2)),
+        }
+        self.doc = dict(
+            format=FORMAT,
+            project="Next",
+            revision="e" * 40,
+            source_complete=True,
+            editor="untested",
+            release="not approved",
+            files=self.rows,
+            withheld={},
+            parts={},
+        )
+        self.write()
+
+    def write(self):
+        stream = io.BytesIO()
+        with ZipFile(stream, "w") as z:
+            for data in self.payloads:
+                z.writestr(ZipInfo(sha(data) + ".zst"), data)
+        raw = stream.getvalue()
+        for i, data in enumerate((raw[:57], raw[57:]), 1):
+            name = f"changes.zip.part{i:03d}"
+            (self.package / name).write_bytes(data)
+            self.doc["parts"][name] = sha(data)
+        (self.package / "index.json").write_text(json.dumps(self.doc), encoding="utf8")
+
+    def run_restore(self):
+        return restore(self.package, self.source, self.dest)
+
+    def test_restore_both_modes_and_copy(self):
+        self.assertEqual(self.run_restore(), 3)
+        self.assertEqual(verify(self.doc, self.dest), 3)
+        self.assertRaises(ValueError, self.run_restore)
+        self.assertEqual(verify(self.doc, self.dest), 3)
+        extra = self.dest / "stray"
+        extra.write_bytes(b"x")
+        self.assertRaises(ValueError, verify, self.doc, self.dest)
+
+    def test_corrupted_source_is_not_published(self):
+        (self.source / "separated/a/a.fbx").write_bytes(b"wrong version")
+        self.assertRaisesRegex(ValueError, "Source drift", self.run_restore)
+        self.assertFalse(self.dest.exists())
+        self.assertFalse(list(self.root.glob(".cs2-*")))
+
+    def test_damaged_part(self):
+        (self.package / "changes.zip.part002").write_bytes(b"wrong part")
+        self.assertRaisesRegex(ValueError, "chunk checksum", self.run_restore)
+        self.assertFalse(self.dest.exists())
+
+    def test_missing_or_extra_part(self):
+        (self.package / "changes.zip.part003").write_bytes(b"extra")
+        self.assertRaisesRegex(ValueError, "split set", self.run_restore)
+        self.doc["parts"].pop("changes.zip.part001")
+        self.assertRaisesRegex(ValueError, "parts", validate, self.doc)
+
+    def test_orphaned_patch(self):
+        self.payloads.append(b"extra")
+        self.write()
+        self.assertRaisesRegex(ValueError, "members", self.run_restore)
+        self.assertFalse(self.dest.exists())
+
+    def test_bad_member_and_oversized_frame(self):
+        row = self.rows["a/a.fbx"]
+        self.assertRaises(ValueError, decode, b"", self.patch, row["size"] + 5, row["sha256"])
+        row["sha256"] = "a" * 64
+        self.write()
+        self.assertRaisesRegex(ValueError, "checksum", self.run_restore)
+        self.assertFalse(self.dest.exists())
+
+    def test_exclusion_cannot_leak(self):
+        self.doc.update(source_complete=False, withheld={"item": {"files": {"a/a.fbx": "x"}}})
+        self.assertRaises(ValueError, validate, self.doc)
+
+    def test_no_source_overwrite(self):
+        self.assertRaisesRegex(
+            ValueError, "Separate input", restore, self.package, self.source, self.source / "new"
+        )
+        self.assertFalse((self.source / "new").exists())
+
+    def test_case_insensitive_exclusion(self):
+        self.doc.update(source_complete=False, withheld={"item": {"files": {"A/A.fbx": "x"}}})
+        self.assertRaisesRegex(ValueError, "Excluded", validate, self.doc)
+        self.rows.pop("a/a.fbx")
+        self.assertRaises(ValueError, validate, self.doc)
+
+    def bundle(self, **overrides):
+        contents = {"Ready/Next/" + k: (self.dest / k).read_bytes() for k in self.rows}
+        contents.update(overrides)
+        path = self.root / "models.zip"
+        with ZipFile(path, "w") as z:
+            for name, data in contents.items():
+                if data is not None:
+                    z.writestr(name, data)
+        return path
+
+    def test_verify_project_archive_without_extraction(self):
+        self.run_restore()
+        path = self.bundle(**{"QA/summary.json": b"{}", "README.zh-CN.md": b"test"})
+        self.assertEqual(verify_zip(self.doc, path), len(self.rows))
+        for name, data in (
+            ("Ready/Next/a/a.fbx", None),
+            ("Ready/Next/a/a.fbx", b"old"),
+            ("Ready/Next/z.fbx", b"extra"),
+            ("Ready/Penn/z.fbx", b"wrong"),
+            ("QA/model.fbx", b"not metadata"),
+            ("QA/../readme.md", b"bad"),
+        ):
+            with self.subTest(name=name):
+                self.assertRaises(ValueError, verify_zip, self.doc, self.bundle(**{name: data}))
+
+    def test_duplicate_json_and_portability(self):
+        self.assertRaises(ValueError, parse, b'{"file":1,"file":2}')
+        self.assertRaises(ValueError, check_paths, ["X/a.fbx", "x/A.fbx"])
+        for name in (
+            "../bad.fbx",
+            "a/../bad.png",
+            "D:/a.fbx",
+            "a//file.fbx",
+            "a/PRN.fbx",
+            "a/aux .fbx",
+            "a/x. /a.png",
+            "/abs.fbx",
+            "x/evil.cmd",
+            "foo.txt:ads.fbx",
+            "x/file?.png",
+            "a\\x.fbx",
+        ):
+            with self.subTest(name=name):
+                self.assertRaises(ValueError, safe, name)
+
+
+if __name__ == "__main__":
+    unittest.main()
