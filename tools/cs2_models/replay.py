@@ -131,7 +131,7 @@ def verify_zip(doc, archive):
             if not name.startswith(prefix):
                 require(
                     name == "README.zh-CN.md"
-                    or (name.startswith("QA/") and name.endswith((".md", ".json", ".csv", ".txt"))),
+                    or (name.startswith("QA/") and name.endswith((".md", ".json", ".csv", ".txt", ".tsv"))),
                     "Unexpected file outside project " + name,
                 )
                 continue

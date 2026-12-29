@@ -1,0 +1,140 @@
+{
+  "basis": "next_separated_body_with_verified_retained_corners",
+  "editor": "untested",
+  "files": {
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6.fbx": {
+      "base": "separated/StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6.fbx",
+      "base_sha256": "fd6477129e30c51bc96476b0e4dcf7efb404aed4868b10b1e39f751fae799c8b",
+      "patch": "35af72a7f41ae1cadf8a7b9864568ba9336e5d480e3552d2aab982b34ee7b990",
+      "sha256": "49abbf713e79fd6b78bcf07c9402d36ef2e0b260f7697a5d157852b1be044ee3",
+      "size": 696284
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_BaseColor.png": {
+      "base": "reference/StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_BaseColor.png",
+      "base_sha256": "0fcc7544001f81095ef81de8a87e34b049af6fba7230e7137ae17986c583792b",
+      "sha256": "0fcc7544001f81095ef81de8a87e34b049af6fba7230e7137ae17986c583792b",
+      "size": 10492702
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_ControlMask.png": {
+      "base": "reference/StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_ControlMask.png",
+      "base_sha256": "3573d60cb37a957bbdfd5300c9c07b512654099419080626c70dc36e74eadd33",
+      "sha256": "3573d60cb37a957bbdfd5300c9c07b512654099419080626c70dc36e74eadd33",
+      "size": 78469
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_Emissive.png": {
+      "base": "reference/StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_Emissive.png",
+      "base_sha256": "85943ce146e0fe3a059601f2aa1b40e3707b11ef85a02f703bb7dbb6e69e191d",
+      "sha256": "85943ce146e0fe3a059601f2aa1b40e3707b11ef85a02f703bb7dbb6e69e191d",
+      "size": 75681
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_Gls.fbx": {
+      "base": "reference/StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_Gls.fbx",
+      "base_sha256": "1e3f2b77c4085bcb05a870e7d445820ea1792465d8673e8b35c026b63477285e",
+      "patch": "8def78d12eb5c3b3bf4d78e086f3aa12fbe2f8969b776225f06cb7c4b29e6a7d",
+      "sha256": "048c8cbcd181e3e4087f557ba23d016f0c17fe279ea13c250f3f3b08863b3940",
+      "size": 17516
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD1.fbx": {
+      "base": "separated/StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD1.fbx",
+      "base_sha256": "4f34ebe2cf97f27cca5f42e2a6637b9595538479acb7a9b421af4916655189e6",
+      "patch": "b9843b041abcd13df65d9e1d0c31a3592a6064c49976d11df8b36605965020a4",
+      "sha256": "f0acc54a0c3e13bfb5be6e034587639f518d2fe98f1134f40f5ae7e8da9dbfab",
+      "size": 422188
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD1_Gls.fbx": {
+      "base": "reference/StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD1_Gls.fbx",
+      "base_sha256": "5d7c7727cc04e66d04296096dfc74e849ee1406eefacbdeed52e0c183501730f",
+      "patch": "8f2db2d5dad5a71947a96960a8f542d869082167b1f88337096aed891e48cfb0",
+      "sha256": "d629d3d5e6416c5c3d78d8ceeeb5b0702cc0de4d38b2846f9f706451cf0f7a99",
+      "size": 17548
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD1_Win.fbx": {
+      "base": "reference/StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD1_Win.fbx",
+      "base_sha256": "04942baff6cb0b507544a9fcda1f7179ad17a7ce0530010a0a26e90019801de3",
+      "patch": "4f441e82fd58a6f8d57b90e7a10a6d5b60dd62e987be4595a57a09ee382d2792",
+      "sha256": "ac6aa884abfaaa7a2c848151f99e4694277c0b7dbecb26120bc5039efaeed478",
+      "size": 30028
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD2.fbx": {
+      "base": "separated/StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD2.fbx",
+      "base_sha256": "34a7a316e97fa8695940f2f747e039313e3d15ee5cea0950be9d6f54fe5edf0d",
+      "patch": "e28624b892ac19d136ef179c17a4ab7d7ffb03fc5c09b7b51895c088247c8da6",
+      "sha256": "75c794f457f68665429064a236537b2b6e3151cd2ebf7f0aacf4a1626800832f",
+      "size": 54748
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD2_BaseColor.png": {
+      "base": "reference/StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD2_BaseColor.png",
+      "base_sha256": "0e1a667c954593f5a94f552fe5d5d6dc4d47b5336ce55c3c7b243cf4e0c7ec93",
+      "patch": "2c836cac54e618e9781362b9fa7d3e44a9fcdc94fde37541b4e79797fce92300",
+      "sha256": "0dab6d38a1f35f7455f95889cd52b6aac5146203e58c149e5af6513b906c5e62",
+      "size": 557053
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD2_ControlMask.png": {
+      "base": "reference/StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD2_ControlMask.png",
+      "base_sha256": "265c2b506267a5006e5b110f2be7a84d587e0788ea4b3ae82c27141e6fc0c0a0",
+      "patch": "447b4e353e635846e4b4a5937c820dec38345297ecbfedaf319e3ce8bf6d434c",
+      "sha256": "ed4e10d7469f52810a84bbec7324aca52c88b3a25e53b6669aaa4772573502c3",
+      "size": 7643
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD2_Emissive.png": {
+      "base": "reference/StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD2_Emissive.png",
+      "base_sha256": "1e97dc5b9b2d6939038691f3108ca571a704f4730b82ecc6693bf1ade021f026",
+      "patch": "584e123f7215a1ac1ac313b4aefb514860ffd94a4290c819a854ef61c50b8d34",
+      "sha256": "feb45c776aed8d659d49eea6c3034c7a2bd8241252c593f6aac571e71f981de9",
+      "size": 6572
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD2_MaskMap.png": {
+      "base": "reference/StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD2_MaskMap.png",
+      "base_sha256": "87821a8500c93662aa726cdd39035a50ec3632e961a3bb1523b4960af709bb15",
+      "patch": "a69d1eb06b0ac2d0828f9bacfb32bad60fde1bdf1e23683bcbb4baf69f95bbf4",
+      "sha256": "5ab03db5444d179f94158cbefc0dcce94fcf2aaaa7e782d04136d1abad2f2aef",
+      "size": 6621
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD2_Normal.png": {
+      "patch": "eaa863986c119935cab80eb6036dde3bc522257f1182070a0c1ce523acfa8c7a",
+      "sha256": "76323753bbad3dcb1160970db407d9229ddda9e356f8685f766dd5eced4fbb61",
+      "size": 616460
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD2_Win.fbx": {
+      "base": "reference/StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD2_Win.fbx",
+      "base_sha256": "1e20e16afb604b1cb5a49617cae7f41b8412a4b326416b967e7d11cd5e17f8c0",
+      "patch": "b8d8e6f0cbad8db1ffb59e2feff5bc70f609419e84521d4acf4e1fa295da3551",
+      "sha256": "93683208e3b51775cb1b664198d7435fe651e56fa510577d20341ab36a300421",
+      "size": 38412
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_MaskMap.png": {
+      "base": "reference/StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_MaskMap.png",
+      "base_sha256": "c96372f0205894d7a45644c2373dc627d4b7fb139ddd8361c1951786b5adf81f",
+      "sha256": "c96372f0205894d7a45644c2373dc627d4b7fb139ddd8361c1951786b5adf81f",
+      "size": 83209
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_Normal.png": {
+      "base": "reference/StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_Normal.png",
+      "base_sha256": "1bd169914091e312a898acf91185bad5a3898f1aed928358a9e5d3a11d079eab",
+      "sha256": "1bd169914091e312a898acf91185bad5a3898f1aed928358a9e5d3a11d079eab",
+      "size": 7193223
+    },
+    "StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_Win.fbx": {
+      "base": "reference/StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_Win.fbx",
+      "base_sha256": "accd4341e3b96ce7483d618957e46feca06391d951e1be6ea8a551cfe43f3fe4",
+      "patch": "91e6dd52164e9b11922501820c559dd682ab36203dc7d92604bc32e073985ddf",
+      "sha256": "a4d3a54a33ff3e72c7653c8181a30b301ad73045de7e788ab77c08e74ca97621",
+      "size": 29996
+    },
+    "StPaulsChapelTrial/settings.json": {
+      "base": "reference/StPaulsChapelTrial/settings.json",
+      "base_sha256": "b9a4a5b35b1034a8dcf93fb71ef39fd212668354358be993947730238b6e6a70",
+      "sha256": "b9a4a5b35b1034a8dcf93fb71ef39fd212668354358be993947730238b6e6a70",
+      "size": 494
+    }
+  },
+  "format": "cs2-model-checkpoint-1",
+  "parts": {
+    "changes.zip.part001": "5435c63cded48009d14b1bfe1db52123f41f452314c1cf3a804d4d8d9c39c320"
+  },
+  "project": "Next",
+  "release": "not approved",
+  "revision": "50edf4edc301264c4ca72c83bf1f55bb3b960cfe",
+  "source_complete": true,
+  "withheld": {}
+}

@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile, ZipInfo
 
+from delivery import build, check_archive, checksum
 from pack import check_paths, parse, sha
 from replay import encode, decode, FORMAT, restore, safe, verify, validate, verify_zip
 
@@ -146,6 +147,52 @@ class PackageTests(unittest.TestCase):
         ):
             with self.subTest(name=name):
                 self.assertRaises(ValueError, verify_zip, self.doc, self.bundle(**{name: data}))
+
+    def prepare_delivery(self):
+        self.run_restore()
+        quality = self.root / "quality"
+        quality.mkdir()
+        self.package.rename(quality / "payload")
+        at = quality / "payload/index.json"
+        meta = dict(project="Next", revision=self.doc["revision"])
+        src = dict(**meta, withheld={})
+        stats = dict(
+            **meta,
+            withheld=[],
+            files={".fbx": 2, ".json": 1},
+            checked_fbx=2,
+            editor="untested",
+            release="not approved",
+            index_sha256=sha(at.read_bytes()),
+        )
+        for name, obj in [("source-ledger", src), ("validation", stats)]:
+            (quality / (name + ".json")).write_bytes(json.dumps(obj).encode())
+        for name in ["README.md", "models.csv", "windows.csv", "surfaces.csv", "finishes.csv"]:
+            (quality / name).write_bytes(b"heading\r\n")
+        return quality, self.root / "project.zip"
+
+    def test_archive_bound_to_evidence_and_no_overwrite(self):
+        q, z = self.prepare_delivery()
+        self.assertEqual(build(q, z, self.dest), 3)
+        self.assertEqual(check_archive(q, z), 3)
+        self.assertRaises(ValueError, build, q, z, self.dest)
+        other = z.with_name("copy.zip")
+        (q / "surfaces.csv").write_bytes(b"heading\n")
+        build(q, other, self.dest)
+        self.assertEqual(checksum(other), checksum(z))
+        (q / "surfaces.csv").write_bytes(b"changed")
+        self.assertRaises(ValueError, check_archive, q, z)
+
+    def test_stale_index_and_machine_metadata_rejected(self):
+        q, z = self.prepare_delivery()
+        (q / "README.md").write_bytes(b"Z:" + b"/Users/example/documents")
+        self.assertRaises(ValueError, build, q, z, self.dest)
+        self.assertFalse(z.exists())
+        (q / "README.md").write_bytes(b"readme")
+        with (q / "payload/index.json").open("ab") as f:
+            f.write(b" ")
+        self.assertRaises(ValueError, build, q, z, self.dest)
+        self.assertFalse(z.exists())
 
     def test_duplicate_json_and_portability(self):
         self.assertRaises(ValueError, parse, b'{"file":1,"file":2}')

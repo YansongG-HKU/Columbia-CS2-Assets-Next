@@ -1,0 +1,31 @@
+{
+  "bodies": 3,
+  "body_edits": 2,
+  "checked_fbx": 8,
+  "conflict_pixels_after": 0,
+  "conflict_pixels_before": 246490,
+  "counts": {
+    "building": 1
+  },
+  "editor": "untested",
+  "extra_camera_conflict_pixels": 0,
+  "families": 1,
+  "files": {
+    ".fbx": 8,
+    ".json": 1,
+    ".png": 10
+  },
+  "front_support_3m": 65704,
+  "index_sha256": "9c0bdee0eea88683132fe3095b284ad32108803af25fde4bc5df2a185c1958a1",
+  "inspection": {
+    "inspect": 1
+  },
+  "plan": "ed5d62f1ebbf738c12d719edfba3f2178f3def50eed220e934ad5895f3091ae3",
+  "project": "Next",
+  "release": "not approved",
+  "revision": "50edf4edc301264c4ca72c83bf1f55bb3b960cfe",
+  "sheet_tiers": 2,
+  "window_probes": 65704,
+  "window_tiers": 3,
+  "withheld": []
+}
