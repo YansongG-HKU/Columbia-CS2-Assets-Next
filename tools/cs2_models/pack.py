@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath as Posix
 import re
+import stat
 import subprocess
 import zipfile
 
@@ -34,7 +35,13 @@ def parse(data):
 
 
 def check_name(name):
-    require(name and "\\" not in name and ":" not in name and not name.startswith("/"), name)
+    require(
+        isinstance(name, str)
+        and name
+        and not re.search(r'[\\:*?"<>|\x00-\x1f]', name)
+        and not name.startswith("/"),
+        name,
+    )
     for part in name.split("/"):
         require(part not in ("", ".", "..") and part.rstrip(" .") == part, name)
         require(not re.match(r"(?i)^(con|prn|aux|nul|com\d|lpt\d) *(\.|$)", part), name)
@@ -55,7 +62,13 @@ def ziprows(data):
         check_paths(f.filename for f in files)
         require(sum(f.file_size for f in files) < 2**31, "Unexpectedly large model archive")
         for info in files:
-            require(info.file_size < 256 * 1024**2 and not info.flag_bits & 1, info.filename)
+            require(
+                info.file_size < 256 * 1024**2
+                and not info.flag_bits & 1
+                and not stat.S_ISLNK(info.external_attr >> 16)
+                and info.orig_filename == info.filename,
+                info.filename,
+            )
             yield info.filename, z.read(info)
 
 
@@ -160,6 +173,28 @@ def load_lfs(store, oid, size):
     return data
 
 
+def supplement_sources(path):
+    """Permit a single archive, a single loose input, or a supplement directory."""
+    root = Path(path)
+    allowed = TYPES + (".zip",)
+    require(
+        root.is_dir() or (root.is_file() and root.suffix.lower() in allowed),
+        "Missing or unsupported supplement " + root.name,
+    )
+    files = [root] if root.is_file() else sorted(root.rglob("*"))
+    for file in files:
+        if not file.is_file() or file.suffix.lower() not in allowed:
+            continue
+        label = check_name(file.name if root.is_file() else file.relative_to(root).as_posix())
+        require(
+            file.resolve().is_relative_to(root.resolve()) and not file.is_symlink(),
+            "Supplement outside root " + label,
+        )
+        maximum = 2**31 if file.suffix.lower() == ".zip" else 256 * 1024**2
+        require(file.stat().st_size < maximum, "Oversized supplement " + label)
+        yield "supplement/" + label, file.read_bytes()
+
+
 def collect(tree, out, *, partial=False, supplements=(), campus_base=None, lfs=None):
     """Map exact candidate hashes back to content, even if the original normalized ZIP is absent."""
     out = Path(out)
@@ -236,7 +271,7 @@ def collect(tree, out, *, partial=False, supplements=(), campus_base=None, lfs=N
         found[digest] = name
 
     def inventory(name, data, depth=0):
-        if name.endswith(".zip"):
+        if name.lower().endswith(".zip"):
             require(depth < 3, "Unexpected recursive ZIP")
             archives[name] = sha(data)
             for child, member in ziprows(data):
@@ -285,10 +320,8 @@ def collect(tree, out, *, partial=False, supplements=(), campus_base=None, lfs=N
                 continue
         register(rel, b)
     for root in supplements:
-        root = Path(root)
-        for path in sorted(root.rglob("*")):
-            if path.is_file() and path.suffix.lower() in TYPES + (".zip",):
-                inventory("supplement/" + path.relative_to(root).as_posix(), path.read_bytes())
+        for label, raw in supplement_sources(root):
+            inventory(label, raw)
     for path, source in sources.items():
         comparisons[path] = {
             "source_members": len(source),
@@ -430,7 +463,12 @@ if __name__ == "__main__":
     parser.add_argument("out", type=Path)
     parser.add_argument("--campus-base", type=Path)
     parser.add_argument("--lfs", type=Path, help="Location of git-lfs storage containing objects/")
-    parser.add_argument("--supplement", action="append", default=[])
+    parser.add_argument(
+        "--supplement",
+        action="append",
+        default=[],
+        help="Archive, loose source or directory. Repeat for multiple inputs.",
+    )
     parser.add_argument(
         "--partial", action="store_true", help="Report incomplete downloads, never certify them."
     )

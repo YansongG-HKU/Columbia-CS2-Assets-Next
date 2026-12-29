@@ -8,8 +8,51 @@ import unittest
 from zipfile import ZipFile, ZipInfo
 
 from delivery import build, check_archive, checksum
-from pack import check_paths, parse, sha
+from join_download import assemble, index as volume_index
+from pack import check_paths, parse, sha, supplement_sources, ziprows
 from replay import encode, decode, FORMAT, restore, safe, verify, validate, verify_zip
+
+
+class DownloadTests(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        name = "CS2-Review-1.zip"
+        source = self.root / "source"
+        source.mkdir()
+        self.file = source / name
+        with ZipFile(self.file, "w") as z:
+            z.writestr("Ready/a.fbx", bytes(range(128)))
+        data = self.file.read_bytes()
+        self.parts = volume_index(self.file, 67)
+        self.digest = sha(data)
+        for i in range(0, len(data), 67):
+            (self.root / f"{name}.{1 + i // 67:03d}").write_bytes(data[i : i + 67])
+        self.table = self.root / (name + ".parts.json")
+        self.table.write_text(json.dumps(self.parts), encoding="utf8")
+        self.dest = self.root / name
+
+    def test_join_and_refuse_overwrite(self):
+        self.assertEqual(assemble(self.table, self.digest), self.dest)
+        self.assertEqual(self.file.read_bytes(), self.dest.read_bytes())
+        self.assertRaises(ValueError, assemble, self.table, self.digest)
+
+    def test_absent_or_damaged_volume_leaves_no_output(self):
+        p = self.root / (self.file.name + ".002")
+        data = p.read_bytes()
+        p.rename(self.root / "missing")
+        self.assertRaises(ValueError, assemble, self.table, self.digest)
+        p.write_bytes(bytes([data[0] ^ 1]) + data[1:])
+        self.assertRaises(ValueError, assemble, self.table, self.digest)
+        self.assertFalse(self.dest.exists())
+
+    def test_index_needs_safe_name_and_independent_digest(self):
+        self.assertRaises(ValueError, assemble, self.table, "a" * 64)
+        self.parts["file"] = "../CS2-Review-1.zip"
+        self.table.write_text(json.dumps(self.parts), encoding="utf8")
+        self.assertRaises(ValueError, assemble, self.table, self.digest)
+        self.assertFalse(self.dest.exists())
 
 
 class PackageTests(unittest.TestCase):
@@ -193,6 +236,21 @@ class PackageTests(unittest.TestCase):
             f.write(b" ")
         self.assertRaises(ValueError, build, q, z, self.dest)
         self.assertFalse(z.exists())
+
+    def test_supplement_archive_or_directory(self):
+        with TemporaryDirectory() as dest:
+            root = Path(dest)
+            archive = root / "campus.ZIP"
+            with ZipFile(archive, "w") as z:
+                z.writestr("batch05/prop.fbx", b"expected")
+            direct = list(supplement_sources(archive))
+            self.assertEqual(direct, list(supplement_sources(root)))
+            self.assertEqual(direct[0][0], "supplement/campus.ZIP")
+            self.assertEqual(list(ziprows(direct[0][1])), [("batch05/prop.fbx", b"expected")])
+            with ZipFile(archive, "w") as z:
+                z.writestr("../outside.fbx", b"bad")
+            self.assertRaises(ValueError, list, ziprows(archive.read_bytes()))
+            self.assertRaises(ValueError, list, supplement_sources(root / "missing.zip"))
 
     def test_duplicate_json_and_portability(self):
         self.assertRaises(ValueError, parse, b'{"file":1,"file":2}')
