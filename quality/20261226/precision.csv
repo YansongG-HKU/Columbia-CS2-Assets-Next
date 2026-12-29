@@ -1,0 +1,9 @@
+﻿project,placement,path,output_sha256,triangles,smoothing_layers,tangent_corners,restored_corners,shortest_edge_um,minimum_altitude_um,micro_triangles,max_normal_length_error,collapsed_position32,inverted_position32,collapsed_uv32,inverted_uv32,bad_normals,missing_tangent_pairs,hypothetical_collapsed_uv16,hypothetical_inverted_uv16
+Next,,StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6.fbx,27d0e863390fd42590098f6991aa97b8cfe49ff5fe37f3c7b355ad36d0c93692,22712,0,0,0,559.806824,61.736419,0,1.82e-07,0,0,0,0,0,0,3625,46
+Next,,StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_Gls.fbx,048c8cbcd181e3e4087f557ba23d016f0c17fe279ea13c250f3f3b08863b3940,52,0,0,0,12000.0,11524.686455,0,1.72e-07,0,0,0,0,0,0,0,0
+Next,,StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_Win.fbx,a4d3a54a33ff3e72c7653c8181a30b301ad73045de7e788ab77c08e74ca97621,423,1,0,0,182736.063048,23851.097896,0,1.06e-07,0,0,0,0,0,0,0,0
+Next,,StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD1.fbx,c8ebfe41fccdaf21d64831620591684b028192a81214e06986c497a7d3f1e48f,11355,0,0,0,559.806824,61.736372,0,1.82e-07,0,0,0,0,0,0,872,23
+Next,,StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD1_Gls.fbx,d629d3d5e6416c5c3d78d8ceeeb5b0702cc0de4d38b2846f9f706451cf0f7a99,52,0,0,0,12000.0,11524.686455,0,1.72e-07,0,0,0,0,0,0,0,0
+Next,,StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD1_Win.fbx,ac6aa884abfaaa7a2c848151f99e4694277c0b7dbecb26120bc5039efaeed478,423,1,0,0,182736.063048,23851.097896,0,1.06e-07,0,0,0,0,0,0,0,0
+Next,,StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD2.fbx,0ac46da23b3e7eb5e44c56d5ef554f65682057170ae35d1882f97126d30164d0,500,0,1500,0,39999.999106,19999.999553,0,1.37e-07,0,0,0,0,0,0,2,0
+Next,,StPaulsChapelTrial/NA_StPaulsChapelTrial_4x6_LOD2_Win.fbx,0be6b56ee7ad816fe66cc2cc004c2e3a8c88cbda14e402cb2c890eed6907fc35,700,0,0,0,17445.294113,17112.512067,0,1.28e-07,0,0,0,0,0,0,0,0
